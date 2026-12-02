@@ -1,0 +1,1718 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>خطة الجيم</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="جيم">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#EDEFF2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D0F12" media="(prefers-color-scheme: dark)">
+<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Changa:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one phone-first column; a sticky bar of three weight-plate tabs switches التمارين / الأكل / التطور; today's session leads */
+:root {
+  --bg:#EDEFF2; --surface:#FFFFFF; --sunk:#E4E7EB; --ink:#13161B; --muted:#59616C; --line:#D7DBE0;
+  --slab:#171A20; --on-slab:#F2F3F5; --on-slab-muted:#A7AEB8;
+  --red:#CF2638; --blue:#1D58B5; --yellow:#D9A10A; --green:#2B9450;
+  --red-soft:#FAE5E7; --blue-soft:#E2EBF8; --yellow-soft:#FAF0D2; --green-soft:#E0F2E6;
+  --on-yellow:#1C1503; --on-red:#FFFFFF;
+  --display:"Changa","Noto Kufi Arabic","Geeza Pro",Tahoma,sans-serif;
+  --body:"IBM Plex Sans Arabic","Noto Sans Arabic","SF Arabic","Geeza Pro",Tahoma,sans-serif;
+  --r:16px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:#0D0F12; --surface:#16191E; --sunk:#1E2228; --ink:#ECEEF1; --muted:#98A0AB; --line:#2A2F36;
+    --slab:#1F242B; --on-slab:#F2F3F5; --on-slab-muted:#A7AEB8;
+    --red:#FF5B6B; --blue:#74A3F4; --yellow:#F1C23F; --green:#55C67E;
+    --red-soft:#3A1A1F; --blue-soft:#172338; --yellow-soft:#322811; --green-soft:#15301E;
+    --on-yellow:#1C1503; --on-red:#1A0508; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:#0D0F12; --surface:#16191E; --sunk:#1E2228; --ink:#ECEEF1; --muted:#98A0AB; --line:#2A2F36;
+  --slab:#1F242B; --on-slab:#F2F3F5; --on-slab-muted:#A7AEB8;
+  --red:#FF5B6B; --blue:#74A3F4; --yellow:#F1C23F; --green:#55C67E;
+  --red-soft:#3A1A1F; --blue-soft:#172338; --yellow-soft:#322811; --green-soft:#15301E;
+  --on-yellow:#1C1503; --on-red:#1A0508; color-scheme:dark;
+}
+* { box-sizing:border-box; }
+body { background:var(--bg); color:var(--ink); font-family:var(--body); font-size:16px; line-height:1.75; }
+body::before { content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:10; background:var(--bg); }
+.app { max-width:760px; margin:0 auto; padding-block:18px 56px;
+  padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px)); }
+h1, h2, h3, h4 { font-family:var(--display); line-height:1.25; text-wrap:balance; margin:0; }
+p { margin:0; }
+a { color:var(--blue); }
+:focus-visible { outline:2px solid var(--blue); outline-offset:2px; border-radius:6px; }
+.num, time, .stat b, table { font-variant-numeric:tabular-nums; }
+
+/* header + plate tabs */
+.top { display:flex; flex-direction:column; gap:2px; }
+.eyebrow { color:var(--muted); font-size:13px; letter-spacing:.02em; }
+.top h1 { font-size:clamp(26px, 7vw, 34px); font-weight:800; }
+.tabs { position:sticky; top:env(safe-area-inset-top,0px); z-index:9; background:var(--bg);
+  display:grid; grid-template-columns:repeat(3,1fr); gap:6px; padding-block:10px; margin-top:12px; border-bottom:1px solid var(--line); }
+.tabs a { display:flex; align-items:center; justify-content:center; gap:8px; text-decoration:none; color:var(--ink);
+  background:var(--surface); border:1px solid var(--line); border-radius:999px; padding:8px 6px;
+  font-family:var(--display); font-weight:700; font-size:16px; transition:background .15s, color .15s; }
+.tabs a.on { background:var(--ink); color:var(--bg); border-color:var(--ink); }
+.plate { width:18px; height:18px; flex:none; border-radius:50%; background:var(--pc);
+  box-shadow:inset 0 0 0 3px rgba(0,0,0,.16); position:relative; }
+.plate::after { content:""; position:absolute; inset:6px; border-radius:50%; background:var(--surface); }
+.tabs a.on .plate::after { background:var(--ink); }
+.pr { --pc:var(--red); } .py { --pc:var(--yellow); } .pb { --pc:var(--blue); }
+
+.view { display:flex; flex-direction:column; gap:14px; padding-top:16px; animation:in .25s ease-out; }
+@keyframes in { from { opacity:.4; transform:translateY(4px); } to { opacity:1; transform:none; } }
+.sec-h { display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-top:10px; }
+.sec-h h2 { font-size:22px; font-weight:800; }
+.sec-h span { color:var(--muted); font-size:14px; }
+.card { background:var(--surface); border:1px solid var(--line); border-radius:var(--r); padding:16px; display:flex; flex-direction:column; gap:10px; min-width:0; scroll-margin-top:72px; }
+.card h3 { font-size:19px; font-weight:700; }
+.note { color:var(--muted); font-size:14.5px; }
+ul.plain, ol.plain { margin:0; padding-inline-start:20px; display:flex; flex-direction:column; gap:4px; }
+
+/* hero: today */
+.hero { position:relative; overflow:hidden; background:var(--slab); color:var(--on-slab); border-radius:20px; padding:20px 18px 18px;
+  display:flex; flex-direction:column; gap:6px; min-height:190px; }
+.hero .eyebrow { color:var(--on-slab-muted); }
+.hero h2 { font-size:clamp(38px, 12vw, 54px); font-weight:800; line-height:1.05; max-width:calc(100% - 96px); }
+.hero .sub { color:var(--on-slab-muted); font-size:15px; max-width:calc(100% - 96px); }
+.hero button { align-self:flex-start; margin-top:8px; font:700 15px var(--display); background:var(--on-slab); color:var(--slab);
+  border:0; border-radius:999px; padding:9px 18px; cursor:pointer; }
+.big-plate { position:absolute; inset-inline-end:-78px; top:50%; transform:translateY(-50%); width:170px; height:170px; border-radius:50%;
+  background:
+    radial-gradient(circle, var(--slab) 0 12px, var(--on-slab-muted) 13px 17px, transparent 18px),
+    repeating-radial-gradient(circle, transparent 0 31px, rgba(0,0,0,.22) 32px 34px, transparent 35px 54px),
+    var(--red);
+  box-shadow:inset 0 0 0 7px rgba(0,0,0,.18); }
+.big-plate::after { content:"٢٥"; position:absolute; top:16px; left:50%; transform:translateX(-50%); font:800 17px var(--display); color:var(--on-red); opacity:.85; }
+.week { display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:4px; }
+.week button { display:flex; flex-direction:column; align-items:center; gap:2px; padding:8px 0 7px; border-radius:12px; cursor:pointer;
+  background:var(--surface); border:1px solid var(--line); color:var(--ink); font-family:var(--body); min-width:0; }
+.week button small { font-size:11px; color:var(--muted); white-space:nowrap; }
+.week button b { font:700 13.5px var(--display); white-space:nowrap; }
+.week button.rest b { color:var(--muted); font-weight:500; }
+.week button.today { background:var(--ink); border-color:var(--ink); color:var(--bg); }
+.week button.today small, .week button.today.rest b { color:var(--bg); opacity:.75; }
+
+/* rules */
+.rules { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; }
+.rule { background:var(--sunk); border-radius:12px; padding:10px 12px; font-size:14.5px; line-height:1.6; min-width:0; }
+.rule b { display:block; font-family:var(--display); font-size:15px; }
+.warn { background:var(--yellow-soft); border-color:transparent; }
+.warn h3 { color:var(--ink); }
+
+/* day accordions */
+details.day { background:var(--surface); border:1px solid var(--line); border-radius:var(--r); overflow:hidden; scroll-margin-top:72px; }
+details.day > summary { list-style:none; cursor:pointer; display:flex; align-items:center; gap:12px; padding:14px 14px; }
+details.day > summary::-webkit-details-marker { display:none; }
+.disc { width:40px; height:40px; flex:none; border-radius:50%; display:grid; place-items:center; background:var(--ink); color:var(--bg);
+  font:800 18px var(--display); box-shadow:inset 0 0 0 4px var(--surface), 0 0 0 1px var(--ink); }
+.day-t { display:flex; flex-direction:column; min-width:0; flex:1; }
+.day-t b { font:800 21px var(--display); }
+.day-t small { color:var(--muted); font-size:13.5px; line-height:1.5; }
+.cnt { color:var(--muted); font-size:13px; white-space:nowrap; }
+.cnt::after { content:"+"; display:inline-block; width:22px; text-align:center; margin-inline-start:6px; color:var(--ink); font-size:20px; font-weight:600; }
+details.day[open] .cnt::after { content:"−"; }
+details.day.today .disc { background:var(--red); box-shadow:inset 0 0 0 4px var(--surface), 0 0 0 1px var(--red); color:var(--on-red); }
+.ex-list { display:flex; flex-direction:column; padding:0 14px 6px; }
+.ex { border-top:1px solid var(--line); padding:16px 0; display:grid; grid-template-columns:1fr; gap:12px; }
+@media (min-width:700px) { .ex { grid-template-columns:minmax(0,5fr) minmax(0,6fr); align-items:start; } }
+.ex-media { display:flex; flex-direction:column; gap:8px; min-width:0; }
+.anim { position:relative; width:100%; max-width:100%; aspect-ratio:3/2; border-radius:12px; overflow:hidden; background:var(--sunk); }
+.anim img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.anim img.b { animation:swap 2.6s ease-in-out infinite; }
+@keyframes swap { 0%,35% { opacity:0; } 50%,85% { opacity:1; } 100% { opacity:0; } }
+.mine { margin:0; display:flex; align-items:center; gap:10px; background:var(--blue-soft); border-radius:12px; padding:8px; }
+.mine img { width:66px; height:88px; object-fit:cover; border-radius:8px; flex:none; }
+.mine figcaption { font-size:13.5px; color:var(--muted); line-height:1.5; }
+.mine figcaption b { display:block; color:var(--blue); font-family:var(--display); font-size:15px; }
+.ex-body { display:flex; flex-direction:column; gap:8px; min-width:0; }
+.ex-body h4 { font-size:18px; font-weight:700; display:flex; align-items:center; gap:8px; }
+.n { width:26px; height:26px; flex:none; border-radius:50%; display:grid; place-items:center; background:var(--sunk); font:700 14px var(--display); }
+.chips { display:flex; flex-wrap:wrap; gap:6px; }
+.chip { font-size:13.5px; padding:2px 10px; border-radius:999px; border:1px solid var(--line); color:var(--muted); white-space:nowrap; }
+.chip.sets { background:var(--ink); border-color:var(--ink); color:var(--bg); font-weight:700; font-family:var(--display); font-size:14.5px; }
+.cues { margin:0; padding-inline-start:22px; list-style:arabic-indic; display:flex; flex-direction:column; gap:3px; font-size:15px; }
+.vid { align-self:flex-start; display:inline-flex; align-items:center; gap:6px; text-decoration:none; font-weight:600; font-size:14.5px;
+  color:var(--blue); padding:5px 12px 5px 10px; border-radius:999px; background:var(--blue-soft); }
+.vid svg { width:17px; height:17px; }
+
+/* 4x4 */
+.profile { display:flex; align-items:flex-end; gap:2px; height:120px; padding-top:8px; }
+.seg { display:flex; align-items:flex-start; justify-content:center; border-radius:6px 6px 2px 2px; min-width:0; font-style:normal; }
+.seg span { font:700 12.5px var(--display); padding-top:4px; }
+.seg.w span { color:var(--muted); } .seg.e span { color:var(--on-yellow); } .seg.h span { color:var(--on-red); }
+.seg.w { height:30%; background:var(--line); }
+.seg.e { height:55%; background:var(--yellow); }
+.seg.h { height:100%; background:var(--red); }
+.axis { display:flex; justify-content:space-between; color:var(--muted); font-size:12px; margin-top:-4px; }
+.legend { display:flex; flex-wrap:wrap; gap:6px 14px; font-size:13.5px; color:var(--muted); }
+.legend i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-inline-end:6px; vertical-align:middle; }
+.steps { display:grid; grid-template-columns:auto 1fr; gap:6px 12px; align-items:baseline; font-size:15px; }
+.steps time { font:700 15px var(--display); white-space:nowrap; }
+
+table { width:100%; border-collapse:collapse; font-size:15px; }
+th, td { text-align:start; padding:7px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { color:var(--muted); font-weight:600; font-size:13.5px; }
+.tbl { overflow-x:auto; }
+
+/* food */
+.tiles { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:6px; }
+.tile { background:var(--sunk); border-radius:12px; padding:10px 4px 8px; text-align:center; min-width:0; }
+.tile b { display:block; font:800 clamp(19px, 5.4vw, 26px) var(--display); line-height:1.2; }
+.tile span { font-size:12.5px; color:var(--muted); }
+.tile.p { box-shadow:inset 0 4px 0 var(--red); } .tile.c { box-shadow:inset 0 4px 0 var(--yellow); } .tile.f { box-shadow:inset 0 4px 0 var(--green); }
+.split { display:flex; height:12px; border-radius:999px; overflow:hidden; gap:2px; }
+.split i { display:block; }
+.split .p, .legend .p { background:var(--red); } .split .c, .legend .c { background:var(--yellow); } .split .f, .legend .f { background:var(--green); }
+.timeline { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; }
+.tl { display:grid; grid-template-columns:78px 1fr; gap:12px; position:relative; padding-block:12px; }
+.tl::before { content:""; position:absolute; inset-inline-start:84px; top:0; bottom:0; width:2px; background:var(--line); }
+.tl time { font:700 14px var(--display); text-align:end; padding-top:2px; padding-inline-end:10px; }
+.tl-b { position:relative; padding-inline-start:16px; display:flex; flex-direction:column; gap:6px; min-width:0; }
+.tl-b::before { content:""; position:absolute; inset-inline-start:-11px; top:8px; width:12px; height:12px; border-radius:50%; background:var(--surface); border:3px solid var(--ink); }
+.tl-h { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 8px; }
+.tl-h h4 { font-size:18px; font-weight:700; }
+.tag { font-size:12.5px; color:var(--muted); }
+.kcal { margin-inline-start:auto; font-size:13.5px; color:var(--muted); white-space:nowrap; }
+.tl.big .tl-b::before { background:var(--red); border-color:var(--red); }
+.tl p { font-size:14.5px; color:var(--muted); }
+.tl.block .tl-b { background:var(--sunk); border-radius:10px; padding:8px 12px; margin-inline-start:10px; }
+.tl.block .tl-b::before { inset-inline-start:-21px; border-color:var(--line); background:var(--line); }
+.tl.block h4 { font-size:15px; }
+.tl.block time { color:var(--muted); font-weight:500; font-size:13px; }
+.tl.school .tl-b { background:repeating-linear-gradient(135deg, var(--sunk) 0 8px, transparent 8px 16px), var(--surface); border:1px solid var(--line); }
+.mx { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:6px; }
+.mx .m { display:flex; flex-direction:column; align-items:center; border-radius:10px; padding:4px 2px; font-size:12px; line-height:1.4; }
+.mx .m b { font-size:19px; line-height:1.2; }
+.m { font-size:13px; padding:2px 9px; border-radius:999px; white-space:nowrap; }
+.m b { font:700 15px var(--display); }
+.m.p { background:var(--red-soft); color:var(--red); } .m.c { background:var(--yellow-soft); color:var(--ink); } .m.f { background:var(--green-soft); color:var(--green); }
+.total { background:var(--ink); color:var(--bg); border-radius:12px; padding:10px 12px; text-align:center; font-weight:600; font-size:14.5px; }
+.eq td:first-child { white-space:nowrap; font-weight:700; }
+.supp { display:flex; flex-direction:column; }
+.supp > div { display:grid; grid-template-columns:1fr auto; gap:2px 10px; padding:10px 0; border-top:1px solid var(--line); }
+.supp > div:first-child { border-top:0; padding-top:0; }
+.supp b { font-family:var(--display); font-size:16px; }
+.supp p { grid-column:1 / -1; font-size:14px; color:var(--muted); }
+.verdict { font-size:12.5px; font-weight:700; padding:1px 10px; border-radius:999px; align-self:center; white-space:nowrap; }
+.v-no { background:var(--red-soft); color:var(--red); } .v-wait { background:var(--yellow-soft); color:var(--ink); }
+.v-ok { background:var(--green-soft); color:var(--green); } .v-test { background:var(--blue-soft); color:var(--blue); }
+
+/* progress */
+.log { display:flex; flex-direction:column; gap:10px; }
+.entry { border:1px solid var(--line); border-radius:12px; padding:12px; display:flex; flex-direction:column; gap:8px; }
+.entry-h { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 10px; }
+.entry-h b { font:700 16px var(--display); }
+.entry-h span { color:var(--muted); font-size:14px; }
+.del { margin-inline-start:auto; font:500 13px var(--body); color:var(--muted); background:none; border:1px solid var(--line); border-radius:999px; padding:1px 10px; cursor:pointer; }
+.del.arm { color:var(--red); border-color:var(--red); }
+.stats { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:6px; }
+.stat { background:var(--sunk); border-radius:10px; padding:7px 4px; text-align:center; min-width:0; }
+.stat b { display:block; font:800 19px var(--display); line-height:1.25; }
+.stat span { font-size:12px; color:var(--muted); }
+.stat.hr b { color:var(--red); }
+.drop { background:var(--green-soft); color:var(--green); border-radius:10px; padding:7px 10px; font-weight:600; font-size:14px; text-align:center; }
+.delta { font-size:13.5px; color:var(--muted); }
+.delta .good { color:var(--green); font-weight:700; } .delta .bad { color:var(--red); font-weight:700; }
+.empty { border:1.5px dashed var(--line); border-radius:12px; padding:16px; text-align:center; color:var(--muted); font-size:14.5px; }
+.group { border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+.group-h { display:flex; align-items:baseline; gap:8px; padding:10px 12px; background:var(--sunk); flex-wrap:wrap; }
+.group-h b { font:700 16px var(--display); }
+.group-h span { margin-inline-start:auto; font-size:13px; color:var(--muted); }
+.row { display:flex; align-items:center; gap:10px; padding:8px 12px; border-top:1px solid var(--line); font-size:14.5px; flex-wrap:wrap; }
+.row .d { color:var(--muted); min-width:96px; }
+.row .w { font:700 16px var(--display); }
+.spark { width:100%; height:auto; display:block; }
+.body-now { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; }
+.body-now b { font:800 34px var(--display); }
+.body-now span { color:var(--muted); font-size:14px; }
+details.add { border-radius:12px; }
+details.add > summary { list-style:none; cursor:pointer; display:inline-flex; align-items:center; gap:6px; font:700 15px var(--display);
+  background:var(--ink); color:var(--bg); border-radius:999px; padding:7px 16px; }
+details.add > summary::-webkit-details-marker { display:none; }
+details.add[open] > summary { background:var(--sunk); color:var(--ink); }
+form.f { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; margin-top:12px; }
+form.f label { display:flex; flex-direction:column; gap:3px; font-size:13px; color:var(--muted); min-width:0; }
+form.f label.full { grid-column:1 / -1; }
+form.f input { font:500 16px var(--body); color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:8px 10px; width:100%; min-width:0; }
+form.f input:focus { outline:2px solid var(--blue); outline-offset:0; border-color:transparent; }
+form.f .actions { grid-column:1 / -1; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+form.f button[type=submit] { font:700 15px var(--display); background:var(--ink); color:var(--bg); border:0; border-radius:999px; padding:9px 20px; cursor:pointer; }
+form.f button[disabled] { opacity:.6; cursor:default; }
+.form-msg { font-size:13.5px; color:var(--red); }
+.ro-note { font-size:14px; color:var(--muted); background:var(--sunk); border-radius:10px; padding:8px 12px; }
+.toast { position:fixed; z-index:20; left:50%; transform:translate(-50%, 20px); opacity:0; pointer-events:none;
+  bottom:calc(18px + env(safe-area-inset-bottom,0px)); background:var(--ink); color:var(--bg); border-radius:999px; padding:8px 18px;
+  font:700 14.5px var(--display); transition:opacity .2s, transform .2s; }
+.toast.show { opacity:1; transform:translate(-50%, 0); }
+footer { color:var(--muted); font-size:13px; margin-top:28px; line-height:1.7; }
+@media (max-width:380px) { .rules { grid-template-columns:1fr; } .tl { grid-template-columns:66px 1fr; } .tl::before { inset-inline-start:72px; } }
+@media (prefers-reduced-motion: reduce) {
+  .view { animation:none; }
+  .anim { aspect-ratio:auto; display:grid; grid-template-columns:1fr 1fr; gap:2px; }
+  .anim img { position:static; aspect-ratio:3/2; }
+  .anim img.b { animation:none; }
+  .toast { transition:none; }
+}
+/* --- time-aware additions --- */
+.hero-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; position:relative; }
+.hero .hero-actions button { margin-top:0; }
+.hero a.ghost { font:700 15px var(--display); color:var(--on-slab); border:1px solid var(--on-slab-muted); border-radius:999px; padding:8px 16px; text-decoration:none; }
+.big-plate { background:
+    radial-gradient(circle, var(--slab) 0 12px, var(--on-slab-muted) 13px 17px, transparent 18px),
+    repeating-radial-gradient(circle, transparent 0 31px, rgba(0,0,0,.22) 32px 34px, transparent 35px 54px),
+    var(--pc, var(--red)); }
+.big-plate::after { content:attr(data-kg); top:50%; left:auto; right:18px; transform:translateY(-50%); }
+.big-plate.py::after { color:var(--on-yellow); }
+.hero .mx { max-width:calc(100% - 96px); margin-top:4px; }
+.hero .tip { color:var(--on-slab-muted); font-size:14.5px; max-width:calc(100% - 96px); }
+.hero .tag2 { color:var(--on-slab-muted); font-size:14px; }
+
+.tl.now .tl-b, .tl.next .tl-b { background:var(--yellow-soft); border-radius:12px; padding-block:8px; padding-inline-end:10px; }
+.tl.now .tl-b::before, .tl.next .tl-b::before { background:var(--yellow); border-color:var(--ink); }
+.badge { font:700 12px var(--display); background:var(--ink); color:var(--bg); border-radius:999px; padding:1px 9px; }
+
+.daypick { display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:4px; }
+.daypick button { font:700 14px var(--display); padding:8px 0; border-radius:10px; border:1px solid var(--line); background:var(--surface); color:var(--ink); cursor:pointer; min-width:0; white-space:nowrap; }
+.daypick button.on { background:var(--ink); color:var(--bg); border-color:var(--ink); }
+.lg { border-top:1px solid var(--line); padding:14px 0; display:flex; flex-direction:column; gap:8px; }
+.lg:first-child { border-top:0; padding-top:2px; }
+.lg-h { display:flex; align-items:center; gap:8px; }
+.lg-h b { font:700 16.5px var(--display); flex:1; min-width:0; line-height:1.35; }
+.lg.done .n { background:var(--green); color:var(--surface); }
+.last { font-size:14px; color:var(--muted); }
+.hint { font-size:14px; font-weight:600; color:var(--green); background:var(--green-soft); border-radius:10px; padding:6px 10px; }
+.setrow { display:grid; grid-template-columns:minmax(0,1.5fr) repeat(var(--n), minmax(0,1fr)); gap:6px; }
+.setrow label { display:flex; flex-direction:column; gap:2px; font-size:12px; color:var(--muted); min-width:0; text-align:center; }
+.setrow input { font:600 17px var(--display); text-align:center; color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:7px 2px; width:100%; min-width:0; }
+.setrow input::placeholder { color:var(--muted); opacity:.6; font-weight:500; font-size:14px; }
+.setrow .wt input { background:var(--sunk); }
+.setrow input:focus, .qw-f input:focus { outline:2px solid var(--blue); outline-offset:0; border-color:transparent; }
+.lg-a { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.lg-a .save, .qw-f button { font:700 14.5px var(--display); background:var(--ink); color:var(--bg); border:0; border-radius:999px; padding:7px 18px; cursor:pointer; }
+.lg-a .save[disabled], .qw-f button[disabled] { opacity:.6; cursor:default; }
+.lg.done .save { background:var(--sunk); color:var(--ink); }
+.saved { font-size:13.5px; font-weight:700; color:var(--green); }
+.lg-head { display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+.qw { display:flex; align-items:center; justify-content:space-between; gap:10px 14px; flex-wrap:wrap; }
+.qw > div { min-width:0; }
+.qw-f { display:flex; gap:6px; align-items:center; }
+.qw-f input { width:100px; font:700 18px var(--display); text-align:center; color:var(--ink); background:var(--sunk); border:1px solid var(--line); border-radius:10px; padding:6px 4px; }
+
+.iron { background:var(--red-soft); border-color:transparent; }
+.iron-note { background:var(--red-soft); color:var(--ink); border-radius:10px; padding:8px 12px; font-size:14px; font-weight:600; }
+.two { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; }
+.two > div { background:var(--sunk); border-radius:12px; padding:10px 12px; min-width:0; }
+.two h4 { font-size:15.5px; margin-bottom:4px; }
+.two ul { margin:0; padding-inline-start:18px; font-size:14px; display:flex; flex-direction:column; gap:3px; }
+.two .up h4 { color:var(--green); } .two .down h4 { color:var(--red); }
+@media (max-width:420px) { .two { grid-template-columns:1fr; } }
+
+/* cardio by treadmill speed + HR per interval */
+.ivls { display:flex; flex-direction:column; gap:6px; }
+.ivl { display:grid; grid-template-columns:28px 44px minmax(0,1fr) 74px; gap:8px; align-items:center; font-size:14px; }
+.ivl .k { color:var(--muted); font:700 13px var(--display); }
+.ivl .s { font:700 15px var(--display); text-align:center; background:var(--sunk); border-radius:8px; }
+.ivl .hrv { font:700 14px var(--display); white-space:nowrap; text-align:end; }
+.ivl-h { font-size:12px; color:var(--muted); }
+.ivl-h span { text-align:center; } .ivl-h span:last-child { text-align:end; }
+.trk { position:relative; height:16px; border-radius:999px; background:var(--sunk); }
+.trk i { position:absolute; display:block; }
+.trk .zone { top:0; bottom:0; background:var(--green-soft); box-shadow:inset 0 0 0 1.5px var(--green); border-radius:4px; }
+.trk .rng { top:4px; bottom:4px; border-radius:999px; min-width:8px; background:var(--green); }
+.trk .rng.hi { background:var(--red); } .trk .rng.lo { background:var(--yellow); }
+.vline { border-radius:10px; padding:7px 10px; font-weight:600; font-size:14px; line-height:1.6; }
+.vline.good { background:var(--green-soft); color:var(--green); }
+.vline.warn { background:var(--yellow-soft); color:var(--ink); }
+.vline.bad { background:var(--red-soft); color:var(--ink); }
+.ivin { grid-column:1 / -1; display:flex; flex-direction:column; gap:6px; }
+.ivin-h, .ivin-r { display:grid; grid-template-columns:30px repeat(3, minmax(0,1fr)); gap:6px; align-items:center; }
+.ivin-h { font-size:12.5px; color:var(--muted); text-align:center; }
+.ivin-r b { font:700 14px var(--display); color:var(--muted); }
+form.f .ivin-r input { font:600 16px var(--display); text-align:center; padding:7px 2px; }
+form.f input::placeholder { color:var(--muted); opacity:.55; }
+.f .tipline { grid-column:1 / -1; font-size:13.5px; color:var(--muted); }
+
+</style>
+
+</head>
+<body>
+<div class="app" dir="rtl" lang="ar">
+  <header class="top">
+    <p class="eyebrow">٥ أيام بالأسبوع · يشتغل بدون نت</p>
+    <h1>خطة التضخيم واللياقة</h1>
+  </header>
+
+  <nav class="tabs" aria-label="أقسام الخطة">
+    <a href="#train" data-view="train" class="on" aria-current="page"><i class="plate pr"></i>التمارين</a>
+    <a href="#food" data-view="food"><i class="plate py"></i>الأكل</a>
+    <a href="#progress" data-view="progress"><i class="plate pb"></i>التطور</a>
+  </nav>
+
+  <main>
+  <!-- ============ التمارين ============ -->
+  <section class="view" data-view="train" id="v-train">
+    <div class="hero" id="hero">
+      <div class="big-plate" data-kg="٢٥" aria-hidden="true"></div>
+      <p class="eyebrow" id="hero-eyebrow">اليوم · الخميس</p>
+      <h2 id="hero-title">سحب</h2>
+      <p class="sub" id="hero-sub">ظهر، كتف خلفي، بايسبس · ٦ تمارين</p>
+      <div class="hero-actions"><button type="button" id="hero-go">افتح تمارين اليوم</button><a class="ghost" href="#progress" id="hero-log">سجّل أوزانك</a></div>
+    </div>
+
+    <div class="week" id="week" aria-label="الأسبوع"></div>
+
+
+    <div class="card">
+      <h3>قبل ما تبدأ</h3>
+      <div class="rules">
+        <div class="rule"><b>الإحماء</b>٥ دقايق كارديو خفيف، ثم ٢–٣ مجموعات خفيفة لأول تمرين مركب.</div>
+        <div class="rule"><b>أول أسبوعين</b>مجموعتين بس لكل تمرين، وخل ٣ عدات بالاحتياط.</div>
+        <div class="rule"><b>بعدها</b>وقّف كل مجموعة وأنت تقدر تسوي ١–٣ عدات زيادة بس.</div>
+        <div class="rule"><b>سجّل كل جلسة</b>الوزن والعدات بكل مجموعة، وسجّلها بقسم التطور.</div>
+      </div>
+    </div>
+
+    <div class="card warn">
+      <h3>الأمان</h3>
+      <p>بالبنش والسكوات خل أحد يسندك أو استخدم قضبان الأمان، وابدأ بوزن خفيف لين تضبط الحركة. أي ألم حاد بالمفصل وقّف التمرين.</p>
+    </div>
+
+    <div class="sec-h"><h2>أيام التمرين</h2><span>اضغط على اليوم يفتح</span></div>
+    
+    <details class="day" id="day-0" data-day="0">
+      <summary>
+        <span class="disc">١</span>
+        <span class="day-t"><b>علوي</b><small>الأحد · صدر، ظهر، أكتاف، ذراع</small></span>
+        <span class="cnt">٧ تمارين</span>
+      </summary>
+      <div class="ex-list">
+        <article class="ex">
+          <div class="ex-media">
+            <div class="anim" role="img" aria-label="بنش بريس بالبار: بداية الحركة ونهايتها">
+              <img src="img/Barbell_Bench_Press_-_Medium_Grip_0.jpg" alt="" loading="lazy" decoding="async">
+              <img class="b" src="img/Barbell_Bench_Press_-_Medium_Grip_1.jpg" alt="" loading="lazy" decoding="async">
+            </div>
+            
+          </div>
+          <div class="ex-body">
+            <h4><span class="n">١</span>بنش بريس بالبار</h4>
+            <div class="chips"><span class="chip sets">٣ × ٦–٨</span><span class="chip">راحة ٣ د</span><span class="chip">بديل: جهاز صدر</span></div>
+            <ol class="cues"><li>استلقِ وعيونك تحت البار، قدمينك ثابتة بالأرض، ولوحي كتفك مضمومة لورا.</li><li>نزّل البار بتحكم لين يلمس منتصف صدرك، والكوع تقريباً ٤٥ درجة عن جسمك.</li><li>ادفع لفوق بدون ما ترفع مؤخرتك عن البنش. خل أحد يسندك أو استخدم قضبان الأمان.</li></ol>
+            <a class="vid" href="https://musclewiki.com/exercise/barbell-bench-press" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.6 8 6.5 10.6V5.4z" fill="currentColor"/></svg>شوف الفيديو</a>
+          </div>
+        </article>
+        <article class="ex">
+          <div class="ex-media">
+            <div class="anim" role="img" aria-label="جهاز تجديف جالس بمسند صدر: بداية الحركة ونهايتها">
+              <img src="img/Leverage_Iso_Row_0.jpg" alt="" loading="lazy" decoding="async">
+              <img class="b" src="img/Leverage_Iso_Row_1.jpg" alt="" loading="lazy" decoding="async">
+            </div>
+            <figure class="mine"><img src="img/mine-row.jpg" alt="جهازك بالجيم" loading="lazy" decoding="async"><figcaption><b>جهازك بالجيم</b>نفس الحركة اللي بالصورة، على الجهاز اللي بتستخدمه.</figcaption></figure>
+          </div>
+          <div class="ex-body">
+            <h4><span class="n">٢</span>جهاز تجديف جالس بمسند صدر</h4>
+            <div class="chips"><span class="chip sets">٣ × ٨–١٠</span><span class="chip">راحة ٢–٣ د</span><span class="chip">بديل: تجديف كيبل</span></div>
+            <ol class="cues"><li>اقعد ووجهك للأوزان وصدرك على المسند. اضبط الكرسي بحيث المقابض على مستوى صدرك.</li><li>امسك المقابض السفلية (الكف مقابل الكف)، واسحب لين يدينك جنب صدرك والكوع قريب من جسمك.</li><li>اضمم لوحي الكتف لورا وصدرك ما يفارق المسند، ثم رجّع ببطء لين تمتد ذراعينك.</li></ol>
+            <a class="vid" href="https://musclewiki.com/exercise/machine-seated-cable-row" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.6 8 6.5 10.6V5.4z" fill="currentColor"/></svg>شوف الفيديو</a>
+          </div>
+        </article>
+        <article class="ex">
+          <div class="ex-media">
+            <div class="anim" role="img" aria-label="جهاز صدر مائل: بداية الحركة ونهايتها">
+              <img src="img/Leverage_Incline_Chest_Press_0.jpg" alt="" loading="lazy" decoding="async">
+              <img class="b" src="img/Leverage_Incline_Chest_Press_1.jpg" alt="" loading="lazy" decoding="async">
+            </div>
+            
+          </div>
+          <div class="ex-body">
+            <h4><span class="n">٣</span>جهاز صدر مائل</h4>
+            <div class="chips"><span class="chip sets">٣ × ٨–١٢</span><span class="chip">راحة ٢ د</span><span class="chip">بديل: سميث مائل</span></div>
+            <ol class="cues"><li>اضبط الكرسي بحيث المقابض على مستوى أعلى صدرك.</li><li>ادفع لين تقريباً تمتد ذراعينك بدون ما تقفل الكوع.</li><li>نزّل ببطء (ثانيتين) لين تحس بتمدد بالصدر.</li></ol>
+            <a class="vid" href="https://musclewiki.com/exercise/machine-plate-loaded-incline-chest-press" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.6 8 6.5 10.6V5.4z" fill="currentColor"/></svg>شوف الفيديو</a>
+          </div>
+        </article>
+        <article class="ex">
+          <div class="ex-media">
+            <div class="anim" role="img" aria-label="سحب أمامي (لات بول داون): بداية الحركة ونهايتها">
+              <img src="img/Wide-Grip_Lat_Pulldown_0.jpg" alt="" loading="lazy" decoding="async">
+              <img class="b" src="img/Wide-Grip_Lat_Pulldown_1.jpg" alt="" loading="lazy" decoding="async">
+            </div>
+            
+          </div>
+          <div class="ex-body">
+            <h4><span class="n">٤</span>سحب أمامي (لات بول داون)</h4>
+            <div class="chips"><span class="chip sets">٣ × ٨–١٢</span><span class="chip">راحة ٢ د</span><span class="chip">بديل: سحب بقبضة ضيقة</span></div>
+            <ol class="cues"><li>ثبّت فخذك تحت الوسادة وامسك البار أعرض من كتفك.</li><li>مِل لورا شوي واسحب البار لأعلى صدرك بإنزال الكوع لتحت.</li><li>لا تتأرجح بجسمك، ورجّع البار لفوق ببطء.</li></ol>
+            <a class="vid" href="https://musclewiki.com/exercise/machine-pulldown" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.6 8 6.5 10.6V5.4z" fill="currentColor"/></svg>شوف الفيديو</a>
+          </div>
+        </article>
+        <article class="ex">
+          <div class="ex-media">
+            <div class="anim" role="img" aria-label="رفرفة جانبي بالدمبل واقف: بداية الحركة ونهايتها">
+              <img src="img/Side_Lateral_Raise_0.jpg" alt="" loading="lazy" decoding="async">
+              <img class="b" src="img/Side_Lateral_Raise_1.jpg" alt="" loading="lazy" decoding="async">
+            </div>
+            
+          </div>
+          <div class="ex-body">
+            <h4><span class="n">٥</span>رفرفة جانبي بالدمبل واقف</h4>
+            <div class="chips"><span class="chip sets">٣ × ١٢–٢٠</span><span class="chip">راحة ١–١٫٥ د</span><span class="chip">بديل: جهاز أو كيبل</span></div>
+            <ol class="cues"><li>قف ودمبل بكل يد جنب فخذك، والكوع مثني شوي. ابدأ بوزن خفيف (٤–٦ كغ).</li><li>ارفع للجنب لين مستوى الكتف تقريباً، كأنك تدفع الدمبل للجدار مو لفوق.</li><li>لا تهز جسمك ولا ترفع كتفك لأذنك، ونزّل ببطء.</li></ol>
+            <a class="vid" href="https://musclewiki.com/exercise/dumbbell-lateral-raise" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.6 8 6.5 10.6V5.4z" fill="currentColor"/></svg>شوف الفيديو</a>
+          </div>
+        </article>
+        <article class="ex">
+          <div class="ex-media">
+            <div class="anim" role="img" aria-label="جهاز بايسبس: بداية الحركة ونهايتها">
+              <img src="img/Machine_Preacher_Curls_0.jpg" alt="" loading="lazy" decoding="async">
+              <img class="b" src="img/Machine_Preacher_Curls_1.jpg" alt="" loading="lazy" decoding="async">
+            </div>
+            <figure class="mine"><img src="img/mine-biceps.jpg" alt="جهازك بالجيم" loading="lazy" decoding="async"><figcaption><b>جهازك بالجيم</b>نفس الحركة اللي بالصورة، على الجهاز اللي بتستخدمه.</figcaption></figure>
+          </div>
+          <div class="ex-body">
+            <h4><span class="n">٦</span>جهاز بايسبس</h4>
+            <div class="chips"><span class="chip sets">٢ × ١٠–١٥</span><span class="chip">راحة ١–١٫٥ د</span><span class="chip">بديل: بايسبس كيبل</span></div>
+            <ol class="cues"><li>اضبط الكرسي بحيث أعلى المسند تحت إبطك، وكوعك على نفس خط محور الجهاز (العلامة الحمراء).</li><li>امسك المقابض وكفوفك لفوق، واثنِ الكوع لين يدينك تقرب من كتفك.</li><li>نزّل ببطء لين ذراعك تقريباً مستقيمة، وكوعك ما يرتفع عن المسند.</li></ol>
+            <a class="vid" href="https://musclewiki.com/exercise/machine-bicep-curl" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.6 8 6.5 10.6V5.4z" fill="currentColor"/></svg>شوف الفيديو</a>
+          </div>
+        </article>
+        <article class="ex">
+          <div class="ex-media">
+            <div class="anim" role="img" aria-label="ترايسبس كيبل بالحبل (بوش داون): بداية الحركة ونهايتها">
+              <img src="img/Triceps_Pushdown_-_Rope_Attachment_0.jpg" alt="" loading="lazy" decoding="async">
+              <img class="b" src="img/Triceps_Pushdown_-_Rope_Attachment_1.jpg" alt="" loading="lazy" decoding="async">
+            </div>
+            
+          </div>
+          <div class="ex-body">
+            <h4><span class="n">٧</span>ترايسبس كيبل بالحبل (بوش داون)</h4>
+            <div class="chips"><span class="chip sets">٢ × ١٠–١٥</span><span class="chip">راحة ١–١٫٥ د</span><span class="chip">بديل: جهاز ترايسبس</span></div>
+            <ol class="cues"><li>الكوع ثابت جنب جسمك.</li><li>ادفع الحبل لتحت وافتح طرفيه بآخر الحركة.</li><li>رجّع لين الساعد تقريباً موازي للأرض بدون ما يتحرك الكوع.</li></ol>
+            <a class="vid" href="https://musclewiki.com/exercise/cable-rope-pushdown" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.6 8 6.5 10.6V5.4z" fill="currentColor"/></svg>شوف الفيديو</a>
+          </div>
+        </article>
+      </div>
+    </details>
+    <details class="day" id="day-1" data-day="1">
+      <summary>
+        <span class="disc">٢</span>
+        <span class="day-t"><b>سفلي</b><small>الاثنين · فخذ أمامي وخلفي، مؤخرة، سمانة، بطن</small></span>
+        <span class="cnt">٦ تمارين</span>
+      </summary>
+      <div class="ex-list">
+        <article class="ex">
+          <div class="ex-media">
+            <div class="anim" role="img" aria-label="سكوات بالبار: بداية الحركة ونهايتها">
+              <img src="img/Barbell_Squat_0.jpg" alt="" loading="lazy" decoding="async">
+              <img class="b" src="img/Barbell_Squat_1.jpg" alt="" loading="lazy" decoding="async">
+            </div>
+            
+          </div>
+          <div class="ex-body">
+            <h4><span class="n">١</span>سكوات بالبار</h4>
+            <div class="chips"><span class="chip sets">٣ × ٦–٨</span><span class="chip">راحة ٣ د</span><span class="chip">بديل: هاك سكوات</span></div>
+            <ol class="cues"><li>البار على أعلى ظهرك (مو على الرقبة)، وقدمينك بعرض الكتف تقريباً.</li><li>انزل كأنك تقعد على كرسي، ركبك بنفس اتجاه أصابع قدمك، وظهرك مستقيم.</li><li>انزل لين فخذك موازي للأرض ثم ادفع بكامل القدم. استخدم قضبان الأمان.</li></ol>
+            <a class="vid" href="https://musclewiki.com/exercise/barbell-squat" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.6 8 6.5 10.6V5.4z" fill="currentColor"/></svg>شوف الفيديو</a>
+          </div>
+        </article>
+        <article class="ex">
+          <div class="ex-media">
+            <div class="anim" role="img" aria-label="جهاز الظهر السفلي (هايبر اكستنشن): بداية الحركة ونهايتها">
+              <img src="img/Hyperextensions_Back_Extensions_0.jpg" alt="" loading="lazy" decoding="async">
+              <img class="b" src="img/Hyperextensions_Back_Extensions_1.jpg" alt="" loading="lazy" decoding="async">
+            </div>
+            
+          </div>
+          <div class="ex-body">
+            <h4><span class="n">٢</span>جهاز الظهر السفلي (هايبر اكستنشن)</h4>
+            <div class="chips"><span class="chip sets">٣ × ١٠–١٥</span><span class="chip">راحة ١٫٥–٢ د</span><span class="chip">بديل: جهاز مؤخرة</span></div>
+            <ol class="cues"><li>اضبط المسند بحيث يكون تحت حوضك مباشرة، وكعبك مثبت تحت الوسادة. يدينك على صدرك.</li><li>انزل من الورك بظهر مستقيم لين تحس بشد ورا الفخذ.</li><li>اطلع بعصر المؤخرة لين يصير جسمك خط مستقيم، ولا تقوّس ظهرك فوق الخط. لما تصير سهلة، امسك صحن وزن على صدرك.</li></ol>
+            <a class="vid" href="https://musclewiki.com/exercise/machine-45-degree-back-extension" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.6 8 6.5 10.6V5.4z" fill="currentColor"/></svg>شوف الفيديو</a>
+          </div>
+        </article>
+        <article class="ex">
+          <div class="ex-media">
+            <div class="anim" role="img" aria-label="ليق بريس: بداية الحركة ونهايتها">
+              <img src="img/Leg_Press_0.jpg" alt="" loading="lazy" decoding="async">
+              <img class="b" src="img/Leg_Press_1.jpg" alt="" loading="lazy" decoding="async">
+            </div>
+            
+          </div>
+          <div class="ex-body">
+            <h4><span class="n">٣</span>ليق بريس</h4>
+            <div class="chips"><span class="chip sets">٣ × ١٠–١٢</span><span class="chip">راحة ٢ د</span></div>
+            <ol class="cues"><li>ظهرك ومؤخرتك لاصقين بالكرسي طول الوقت.</li><li>نزّل الوزن لين ركبك قريبة من صدرك بدون ما يرتفع حوضك.</li><li>ادفع بكامل القدم، ولا تقفل ركبك بالكامل فوق.</li></ol>
+            <a class="vid" href="https://musclewiki.com/exercise/machine-leg-press" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.6 8 6.5 10.6V5.4z" fill="currentColor"/></svg>شوف الفيديو</a>
+          </div>
+        </article>
+        <article class="ex">
+          <div class="ex-media">
+            <div class="anim" role="img" aria-label="جهاز ثني أرجل جالس: بداية الحركة ونهايتها">
+              <img src="img/Seated_Leg_Curl_0.jpg" alt="" loading="lazy" decoding="async">
+              <img class="b" src="img/Seated_Leg_Curl_1.jpg" alt="" loading="lazy" decoding="async">
+            </div>
+            <figure class="mine"><img src="img/mine-legcurl.jpg" alt="جهازك بالجيم" loading="lazy" decoding="async"><figcaption><b>جهازك بالجيم</b>نفس الحركة اللي بالصورة، على الجهاز اللي بتستخدمه.</figcaption></figure>
+          </div>
+          <div class="ex-body">
+            <h4><span class="n">٤</span>جهاز ثني أرجل جالس</h4>
+            <div class="chips"><span class="chip sets">٣ × ١٠–١٥</span><span class="chip">راحة ١–١٫٥ د</span><span class="chip">بديل: ثني أرجل منبطح</span></div>
+            <ol class="cues"><li>اضبط ظهر الكرسي بحيث ركبتك على نفس خط محور الجهاز (العلامة الحمراء).</li><li>نزّل وسادة الفخذ لين تثبّت فخذك فوق الركبة، والوسادة السفلية ورا ساقك فوق الكعب. امسك المقابض.</li><li>اسحب رجولك لتحت ولورا لأقصى نقطة، ثم رجّع ببطء.</li></ol>
+            <a class="vid" href="https://musclewiki.com/exercise/machine-seated-leg-curl" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.6 8 6.5 10.6V5.4z" fill="currentColor"/></svg>شوف الفيديو</a>
+          </div>
+        </article>
+        <article class="ex">
+          <div class="ex-media">
+            <div class="anim" role="img" aria-label="جهاز سمانة واقف: بداية الحركة ونهايتها">
+              <img src="img/Standing_Calf_Raises_0.jpg" alt="" loading="lazy" decoding="async">
+              <img class="b" src="img/Standing_Calf_Raises_1.jpg" alt="" loading="lazy" decoding="async">
+            </div>
+            
+          </div>
+          <div class="ex-body">
+            <h4><span class="n">٥</span>جهاز سمانة واقف</h4>
+            <div class="chips"><span class="chip sets">٤ × ١٠–١٥</span><span class="chip">راحة ١ د</span><span class="chip">بديل: سمانة بالليق بريس</span></div>
+            <ol class="cues"><li>مقدمة قدمك على الحافة.</li><li>انزل بالكعب لأقصى تمدد وتوقف ثانية.</li><li>اطلع على أطراف أصابعك لأعلى نقطة واعصر.</li></ol>
+            <a class="vid" href="https://musclewiki.com/exercise/machine-standing-calf-raises" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.6 8 6.5 10.6V5.4z" fill="currentColor"/></svg>شوف الفيديو</a>
+          </div>
+        </article>
+        <article class="ex">
+          <div class="ex-media">
+            <div class="anim" role="img" aria-label="جهاز بطن (كرنش): بداية الحركة ونهايتها">
+              <img src="img/Ab_Crunch_Machine_0.jpg" alt="" loading="lazy" decoding="async">
+              <img class="b" src="img/Ab_Crunch_Machine_1.jpg" alt="" loading="lazy" decoding="async">
+            </div>
+            
+          </div>
+          <div class="ex-body">
+            <h4><span class="n">٦</span>جهاز بطن (كرنش)</h4>
+            <div class="chips"><span class="chip sets">٣ × ١٠–١٥</span><span class="chip">راحة ١ د</span><span class="chip">بديل: كرنش كيبل</span></div>
+            <ol class="cues"><li>امسك المقابض وثبّت رجولك.</li><li>اثنِ جذعك لقدام كأنك تقرّب صدرك من حوضك، مو بسحب يدينك.</li><li>رجّع ببطء.</li></ol>
+            <a class="vid" href="https://musclewiki.com/exercise/machine-crunch" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.6 8 6.5 10.6V5.4z" fill="currentColor"/></svg>شوف الفيديو</a>
+          </div>
+        </article>
+      </div>
+    </details>
+    <details class="day" id="day-2" data-day="2">
+      <summary>
+        <span class="disc">٣</span>
+        <span class="day-t"><b>دفع</b><small>الأربعاء · صدر، أكتاف، ترايسبس</small></span>
+        <span class="cnt">٥ تمارين</span>
+      </summary>
+      <div class="ex-list">
+        <article class="ex">
+          <div class="ex-media">
+            <div class="anim" role="img" aria-label="جهاز أكتاف (شولدر بريس): بداية الحركة ونهايتها">
+              <img src="img/Machine_Shoulder_Military_Press_0.jpg" alt="" loading="lazy" decoding="async">
+              <img class="b" src="img/Machine_Shoulder_Military_Press_1.jpg" alt="" loading="lazy" decoding="async">
+            </div>
+            
+          </div>
+          <div class="ex-body">
+            <h4><span class="n">١</span>جهاز أكتاف (شولدر بريس)</h4>
+            <div class="chips"><span class="chip sets">٣ × ٨–١٠</span><span class="chip">راحة ٢–٣ د</span><span class="chip">بديل: سميث أكتاف</span></div>
+            <ol class="cues"><li>اضبط الكرسي بحيث المقابض على مستوى كتفك.</li><li>ادفع لفوق بدون ما تقوّس ظهرك.</li><li>نزّل لين المقابض تقريباً عند مستوى ذقنك.</li></ol>
+            <a class="vid" href="https://musclewiki.com/exercise/machine-overhand-overhead-press" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.6 8 6.5 10.6V5.4z" fill="currentColor"/></svg>شوف الفيديو</a>
+          </div>
+        </article>
+        <article class="ex">
+          <div class="ex-media">
+            <div class="anim" role="img" aria-label="جهاز صدر مستوي: بداية الحركة ونهايتها">
+              <img src="img/Machine_Bench_Press_0.jpg" alt="" loading="lazy" decoding="async">
+              <img class="b" src="img/Machine_Bench_Press_1.jpg" alt="" loading="lazy" decoding="async">
+            </div>
+            
+          </div>
+          <div class="ex-body">
+            <h4><span class="n">٢</span>جهاز صدر مستوي</h4>
+            <div class="chips"><span class="chip sets">٣ × ٨–١٢</span><span class="chip">راحة ٢ د</span><span class="chip">بديل: سميث بنش</span></div>
+            <ol class="cues"><li>المقابض على مستوى منتصف صدرك.</li><li>ادفع لقدام ولوحي كتفك مضمومة لورا.</li><li>رجّع ببطء لين تحس بتمدد بالصدر.</li></ol>
+            <a class="vid" href="https://musclewiki.com/exercise/machine-chest-press" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.6 8 6.5 10.6V5.4z" fill="currentColor"/></svg>شوف الفيديو</a>
+          </div>
+        </article>
+        <article class="ex">
+          <div class="ex-media">
+            <div class="anim" role="img" aria-label="جهاز تفتيح صدر (بيك ديك): بداية الحركة ونهايتها">
+              <img src="img/Butterfly_0.jpg" alt="" loading="lazy" decoding="async">
+              <img class="b" src="img/Butterfly_1.jpg" alt="" loading="lazy" decoding="async">
+            </div>
+            
+          </div>
+          <div class="ex-body">
+            <h4><span class="n">٣</span>جهاز تفتيح صدر (بيك ديك)</h4>
+            <div class="chips"><span class="chip sets">٣ × ١٢–١٥</span><span class="chip">راحة ١–١٫٥ د</span><span class="chip">بديل: تفتيح كيبل</span></div>
+            <ol class="cues"><li>الكوع مثني شوي وثابت.</li><li>قرّب يدينك لقدام كأنك تحضن شجرة.</li><li>رجّع ببطء لين تحس بتمدد، بدون ما تروح أبعد من خط كتفك بكثير.</li></ol>
+            <a class="vid" href="https://musclewiki.com/exercise/machine-pec-fly" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.6 8 6.5 10.6V5.4z" fill="currentColor"/></svg>شوف الفيديو</a>
+          </div>
+        </article>
+        <article class="ex">
+          <div class="ex-media">
+            <div class="anim" role="img" aria-label="رفرفة جانبي كيبل: بداية الحركة ونهايتها">
+              <img src="img/Cable_Seated_Lateral_Raise_0.jpg" alt="" loading="lazy" decoding="async">
+              <img class="b" src="img/Cable_Seated_Lateral_Raise_1.jpg" alt="" loading="lazy" decoding="async">
+            </div>
+            
+          </div>
+          <div class="ex-body">
+            <h4><span class="n">٤</span>رفرفة جانبي كيبل</h4>
+            <div class="chips"><span class="chip sets">٤ × ١٢–٢٠</span><span class="chip">راحة ١ د</span><span class="chip">بديل: جهاز رفرفة جانبي</span></div>
+            <ol class="cues"><li>امسك المقابض متقاطعة: اليد اليمين تمسك كيبل اليسار والعكس.</li><li>ارفع للجنب لين مستوى الكتف، والكوع مثني شوي.</li><li>نزّل ببطء بدون ما تهز جسمك.</li></ol>
+            <a class="vid" href="https://musclewiki.com/exercise/cable-low-bilateral-lateral-raise" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.6 8 6.5 10.6V5.4z" fill="currentColor"/></svg>شوف الفيديو</a>
+          </div>
+        </article>
+        <article class="ex">
+          <div class="ex-media">
+            <div class="anim" role="img" aria-label="ترايسبس فوق الرأس بالكيبل: بداية الحركة ونهايتها">
+              <img src="img/Cable_Rope_Overhead_Triceps_Extension_0.jpg" alt="" loading="lazy" decoding="async">
+              <img class="b" src="img/Cable_Rope_Overhead_Triceps_Extension_1.jpg" alt="" loading="lazy" decoding="async">
+            </div>
+            
+          </div>
+          <div class="ex-body">
+            <h4><span class="n">٥</span>ترايسبس فوق الرأس بالكيبل</h4>
+            <div class="chips"><span class="chip sets">٣ × ١٠–١٥</span><span class="chip">راحة ١–١٫٥ د</span><span class="chip">بديل: جهاز ديبس</span></div>
+            <ol class="cues"><li>أعطِ ظهرك للكيبل والحبل ورا راسك.</li><li>مد ذراعينك لقدام وفوق، والكوع ثابت قريب من راسك.</li><li>رجّع ببطء لين تحس بتمدد بالترايسبس.</li></ol>
+            <a class="vid" href="https://musclewiki.com/exercise/cable-rope-overhead-tricep-extension" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.6 8 6.5 10.6V5.4z" fill="currentColor"/></svg>شوف الفيديو</a>
+          </div>
+        </article>
+      </div>
+    </details>
+    <details class="day" id="day-3" data-day="3">
+      <summary>
+        <span class="disc">٤</span>
+        <span class="day-t"><b>سحب</b><small>الخميس · ظهر، كتف خلفي، بايسبس</small></span>
+        <span class="cnt">٦ تمارين</span>
+      </summary>
+      <div class="ex-list">
+        <article class="ex">
+          <div class="ex-media">
+            <div class="anim" role="img" aria-label="عقلة (بجهاز المساعدة إذا احتجت): بداية الحركة ونهايتها">
+              <img src="img/Pullups_0.jpg" alt="" loading="lazy" decoding="async">
+              <img class="b" src="img/Pullups_1.jpg" alt="" loading="lazy" decoding="async">
+            </div>
+            
+          </div>
+          <div class="ex-body">
+            <h4><span class="n">١</span>عقلة (بجهاز المساعدة إذا احتجت)</h4>
+            <div class="chips"><span class="chip sets">٣ × ٦–١٠</span><span class="chip">راحة ٢–٣ د</span><span class="chip">بديل: سحب أمامي</span></div>
+            <ol class="cues"><li>امسك البار أعرض من كتفك شوي.</li><li>اسحب نفسك لين ذقنك فوق البار بإنزال الكوع لتحت.</li><li>انزل لين ذراعينك تمتد. لو ما تقدر ٦ عدات، استخدم جهاز المساعدة.</li></ol>
+            <a class="vid" href="https://musclewiki.com/exercise/machine-assisted-pull-up" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.6 8 6.5 10.6V5.4z" fill="currentColor"/></svg>شوف الفيديو</a>
+          </div>
+        </article>
+        <article class="ex">
+          <div class="ex-media">
+            <div class="anim" role="img" aria-label="تجديف كيبل جالس: بداية الحركة ونهايتها">
+              <img src="img/Seated_Cable_Rows_0.jpg" alt="" loading="lazy" decoding="async">
+              <img class="b" src="img/Seated_Cable_Rows_1.jpg" alt="" loading="lazy" decoding="async">
+            </div>
+            
+          </div>
+          <div class="ex-body">
+            <h4><span class="n">٢</span>تجديف كيبل جالس</h4>
+            <div class="chips"><span class="chip sets">٣ × ١٠–١٢</span><span class="chip">راحة ٢ د</span><span class="chip">بديل: جهاز تجديف</span></div>
+            <ol class="cues"><li>ظهرك مستقيم وركبك مثنية شوي.</li><li>اسحب المقبض لبطنك واضمم لوحي الكتف.</li><li>رجّع لقدام لين تحس بتمدد بالظهر بدون ما يتقوس.</li></ol>
+            <a class="vid" href="https://musclewiki.com/exercise/machine-seated-cable-row" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.6 8 6.5 10.6V5.4z" fill="currentColor"/></svg>شوف الفيديو</a>
+          </div>
+        </article>
+        <article class="ex">
+          <div class="ex-media">
+            <div class="anim" role="img" aria-label="جهاز تجديف بيد وحدة: بداية الحركة ونهايتها">
+              <img src="img/Leverage_Iso_Row_0.jpg" alt="" loading="lazy" decoding="async">
+              <img class="b" src="img/Leverage_Iso_Row_1.jpg" alt="" loading="lazy" decoding="async">
+            </div>
+            
+          </div>
+          <div class="ex-body">
+            <h4><span class="n">٣</span>جهاز تجديف بيد وحدة</h4>
+            <div class="chips"><span class="chip sets">٢ × ١٠–١٢</span><span class="chip">راحة ١٫٥ د</span><span class="chip">بديل: تي-بار جهاز</span></div>
+            <ol class="cues"><li>صدرك على المسند.</li><li>اسحب بيد وحدة لين المقبض جنب صدرك، والكوع قريب من جسمك.</li><li>رجّع ببطء، وسوّ نفس العدد لكل يد.</li></ol>
+            <a class="vid" href="https://musclewiki.com/exercise/machine-plate-loaded-row" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.6 8 6.5 10.6V5.4z" fill="currentColor"/></svg>شوف الفيديو</a>
+          </div>
+        </article>
+        <article class="ex">
+          <div class="ex-media">
+            <div class="anim" role="img" aria-label="جهاز كتف خلفي (ريفيرس بيك ديك): بداية الحركة ونهايتها">
+              <img src="img/Reverse_Machine_Flyes_0.jpg" alt="" loading="lazy" decoding="async">
+              <img class="b" src="img/Reverse_Machine_Flyes_1.jpg" alt="" loading="lazy" decoding="async">
+            </div>
+            
+          </div>
+          <div class="ex-body">
+            <h4><span class="n">٤</span>جهاز كتف خلفي (ريفيرس بيك ديك)</h4>
+            <div class="chips"><span class="chip sets">٣ × ١٢–٢٠</span><span class="chip">راحة ١ د</span><span class="chip">بديل: فيس بول كيبل</span></div>
+            <ol class="cues"><li>اقعد مقابل الجهاز وصدرك على المسند.</li><li>افتح ذراعينك للجنب ولورا، والكوع مثني شوي.</li><li>رجّع ببطء.</li></ol>
+            <a class="vid" href="https://musclewiki.com/exercise/machine-reverse-fly" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.6 8 6.5 10.6V5.4z" fill="currentColor"/></svg>شوف الفيديو</a>
+          </div>
+        </article>
+        <article class="ex">
+          <div class="ex-media">
+            <div class="anim" role="img" aria-label="بايسبس كيبل: بداية الحركة ونهايتها">
+              <img src="img/Standing_Biceps_Cable_Curl_0.jpg" alt="" loading="lazy" decoding="async">
+              <img class="b" src="img/Standing_Biceps_Cable_Curl_1.jpg" alt="" loading="lazy" decoding="async">
+            </div>
+            
+          </div>
+          <div class="ex-body">
+            <h4><span class="n">٥</span>بايسبس كيبل</h4>
+            <div class="chips"><span class="chip sets">٣ × ١٠–١٥</span><span class="chip">راحة ١–١٫٥ د</span><span class="chip">بديل: جهاز بايسبس</span></div>
+            <ol class="cues"><li>قف قريب من الكيبل والكوع ثابت جنب جسمك.</li><li>اثنِ الكوع لفوق.</li><li>نزّل ببطء لين ذراعك مستقيمة.</li></ol>
+            <a class="vid" href="https://musclewiki.com/exercise/cable-bar-curl" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.6 8 6.5 10.6V5.4z" fill="currentColor"/></svg>شوف الفيديو</a>
+          </div>
+        </article>
+        <article class="ex">
+          <div class="ex-media">
+            <div class="anim" role="img" aria-label="هامر كيرل بالحبل: بداية الحركة ونهايتها">
+              <img src="img/Cable_Hammer_Curls_-_Rope_Attachment_0.jpg" alt="" loading="lazy" decoding="async">
+              <img class="b" src="img/Cable_Hammer_Curls_-_Rope_Attachment_1.jpg" alt="" loading="lazy" decoding="async">
+            </div>
+            
+          </div>
+          <div class="ex-body">
+            <h4><span class="n">٦</span>هامر كيرل بالحبل</h4>
+            <div class="chips"><span class="chip sets">٢ × ١٠–١٥</span><span class="chip">راحة ١ د</span></div>
+            <ol class="cues"><li>امسك الحبل والكفوف مقابلة لبعض.</li><li>اثنِ الكوع لفوق والكوع ثابت.</li><li>نزّل ببطء.</li></ol>
+            <a class="vid" href="https://musclewiki.com/exercise/cable-rope-hammer-curl" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.6 8 6.5 10.6V5.4z" fill="currentColor"/></svg>شوف الفيديو</a>
+          </div>
+        </article>
+      </div>
+    </details>
+    <details class="day" id="day-4" data-day="4">
+      <summary>
+        <span class="disc">٥</span>
+        <span class="day-t"><b>أرجل</b><small>السبت · فخذ أمامي وخلفي، مؤخرة، سمانة، بطن</small></span>
+        <span class="cnt">٦ تمارين</span>
+      </summary>
+      <div class="ex-list">
+        <article class="ex">
+          <div class="ex-media">
+            <div class="anim" role="img" aria-label="جهاز هاك سكوات: بداية الحركة ونهايتها">
+              <img src="img/Hack_Squat_0.jpg" alt="" loading="lazy" decoding="async">
+              <img class="b" src="img/Hack_Squat_1.jpg" alt="" loading="lazy" decoding="async">
+            </div>
+            
+          </div>
+          <div class="ex-body">
+            <h4><span class="n">١</span>جهاز هاك سكوات</h4>
+            <div class="chips"><span class="chip sets">٣ × ٨–١٢</span><span class="chip">راحة ٢–٣ د</span><span class="chip">بديل: ليق بريس</span></div>
+            <ol class="cues"><li>ظهرك وكتفك لاصقين بالوسادة.</li><li>انزل لين فخذك موازي للمنصة أو أعمق إذا مرتاح.</li><li>ادفع بكامل القدم.</li></ol>
+            <a class="vid" href="https://musclewiki.com/exercise/machine-hack-squat" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.6 8 6.5 10.6V5.4z" fill="currentColor"/></svg>شوف الفيديو</a>
+          </div>
+        </article>
+        <article class="ex">
+          <div class="ex-media">
+            <div class="anim" role="img" aria-label="هيب ثرست (جهاز أو بار): بداية الحركة ونهايتها">
+              <img src="img/Barbell_Hip_Thrust_0.jpg" alt="" loading="lazy" decoding="async">
+              <img class="b" src="img/Barbell_Hip_Thrust_1.jpg" alt="" loading="lazy" decoding="async">
+            </div>
+            
+          </div>
+          <div class="ex-body">
+            <h4><span class="n">٢</span>هيب ثرست (جهاز أو بار)</h4>
+            <div class="chips"><span class="chip sets">٣ × ٨–١٢</span><span class="chip">راحة ٢ د</span><span class="chip">بديل: جهاز مؤخرة</span></div>
+            <ol class="cues"><li>أعلى ظهرك على البنش أو المسند، وقدمينك ثابتة.</li><li>ارفع حوضك لين جسمك مستقيم من الكتف للركبة، واعصر المؤخرة.</li><li>نزّل ببطء.</li></ol>
+            <a class="vid" href="https://musclewiki.com/exercise/machine-hip-thrust" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.6 8 6.5 10.6V5.4z" fill="currentColor"/></svg>شوف الفيديو</a>
+          </div>
+        </article>
+        <article class="ex">
+          <div class="ex-media">
+            <div class="anim" role="img" aria-label="جهاز ثني أرجل منبطح: بداية الحركة ونهايتها">
+              <img src="img/Lying_Leg_Curls_0.jpg" alt="" loading="lazy" decoding="async">
+              <img class="b" src="img/Lying_Leg_Curls_1.jpg" alt="" loading="lazy" decoding="async">
+            </div>
+            
+          </div>
+          <div class="ex-body">
+            <h4><span class="n">٣</span>جهاز ثني أرجل منبطح</h4>
+            <div class="chips"><span class="chip sets">٣ × ١٠–١٥</span><span class="chip">راحة ١–١٫٥ د</span><span class="chip">بديل: ثني جالس</span></div>
+            <ol class="cues"><li>انبطح والوسادة فوق كاحلك.</li><li>اسحب كعبك لمؤخرتك بدون ما يرتفع حوضك.</li><li>رجّع ببطء.</li></ol>
+            <a class="vid" href="https://musclewiki.com/exercise/machine-hamstring-curl" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.6 8 6.5 10.6V5.4z" fill="currentColor"/></svg>شوف الفيديو</a>
+          </div>
+        </article>
+        <article class="ex">
+          <div class="ex-media">
+            <div class="anim" role="img" aria-label="جهاز مد أرجل: بداية الحركة ونهايتها">
+              <img src="img/Leg_Extensions_0.jpg" alt="" loading="lazy" decoding="async">
+              <img class="b" src="img/Leg_Extensions_1.jpg" alt="" loading="lazy" decoding="async">
+            </div>
+            
+          </div>
+          <div class="ex-body">
+            <h4><span class="n">٤</span>جهاز مد أرجل</h4>
+            <div class="chips"><span class="chip sets">٣ × ١٢–١٥</span><span class="chip">راحة ١–١٫٥ د</span></div>
+            <ol class="cues"><li>ظهرك لاصق بالكرسي والوسادة على أسفل ساقك.</li><li>مد رجولك لين تستقيم واعصر الفخذ ثانية.</li><li>رجّع ببطء.</li></ol>
+            <a class="vid" href="https://musclewiki.com/exercise/machine-leg-extension" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.6 8 6.5 10.6V5.4z" fill="currentColor"/></svg>شوف الفيديو</a>
+          </div>
+        </article>
+        <article class="ex">
+          <div class="ex-media">
+            <div class="anim" role="img" aria-label="جهاز سمانة جالس: بداية الحركة ونهايتها">
+              <img src="img/Seated_Calf_Raise_0.jpg" alt="" loading="lazy" decoding="async">
+              <img class="b" src="img/Seated_Calf_Raise_1.jpg" alt="" loading="lazy" decoding="async">
+            </div>
+            
+          </div>
+          <div class="ex-body">
+            <h4><span class="n">٥</span>جهاز سمانة جالس</h4>
+            <div class="chips"><span class="chip sets">٤ × ١٢–٢٠</span><span class="chip">راحة ١ د</span><span class="chip">بديل: سمانة واقف</span></div>
+            <ol class="cues"><li>الوسادة فوق فخذك قريب من الركبة.</li><li>انزل بالكعب لأقصى تمدد ثم اطلع لأعلى نقطة.</li><li>توقف ثانية تحت وثانية فوق.</li></ol>
+            <a class="vid" href="https://musclewiki.com/exercise/machine-seated-calf-raises" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.6 8 6.5 10.6V5.4z" fill="currentColor"/></svg>شوف الفيديو</a>
+          </div>
+        </article>
+        <article class="ex">
+          <div class="ex-media">
+            <div class="anim" role="img" aria-label="رفع أرجل (كابتن تشير): بداية الحركة ونهايتها">
+              <img src="img/Knee_Hip_Raise_On_Parallel_Bars_0.jpg" alt="" loading="lazy" decoding="async">
+              <img class="b" src="img/Knee_Hip_Raise_On_Parallel_Bars_1.jpg" alt="" loading="lazy" decoding="async">
+            </div>
+            
+          </div>
+          <div class="ex-body">
+            <h4><span class="n">٦</span>رفع أرجل (كابتن تشير)</h4>
+            <div class="chips"><span class="chip sets">٣ × ١٠–١٥</span><span class="chip">راحة ١ د</span><span class="chip">بديل: رفع أرجل على بنش</span></div>
+            <ol class="cues"><li>ظهرك على المسند وذراعينك على الوسائد.</li><li>ارفع ركبك لصدرك مع إمالة حوضك لفوق شوي.</li><li>نزّل ببطء بدون تأرجح.</li></ol>
+            <a class="vid" href="https://musclewiki.com/exercise/hanging-knee-raises" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.6 8 6.5 10.6V5.4z" fill="currentColor"/></svg>شوف الفيديو</a>
+          </div>
+        </article>
+      </div>
+    </details>
+
+    <div class="card" id="cardio">
+      <h3>الكارديو: جري ٤×٤</h3>
+      <p class="note">أقوى نتيجة للياقة بأقل وقت. بيوم الراحة (الثلاثاء، والجمعة لو تبي ثانية)، بعيد عن يوم الأرجل لأن الجري يتعب الرجول.</p>
+      <div class="profile" role="img" aria-label="شكل الجلسة: إحماء ٥ دقايق، ثم ٤ فترات قوية كل وحدة ٤ دقايق بينها ٣ دقايق خفيفة، ثم تهدئة ٥ دقايق"><i class="seg w" style="flex:5"><span>٥</span></i><i class="seg h" style="flex:4"><span>٤</span></i><i class="seg e" style="flex:3"><span>٣</span></i><i class="seg h" style="flex:4"><span>٤</span></i><i class="seg e" style="flex:3"><span>٣</span></i><i class="seg h" style="flex:4"><span>٤</span></i><i class="seg e" style="flex:3"><span>٣</span></i><i class="seg h" style="flex:4"><span>٤</span></i><i class="seg w" style="flex:5"><span>٥</span></i></div>
+      <div class="axis"><span>٠ د</span><span>٣٥ د</span></div>
+      <div class="legend"><span><i style="background:var(--red)"></i>قوي: نبض ١٧٧–١٨٧</span><span><i style="background:var(--yellow)"></i>خفيف: هرولة أو مشي سريع</span><span><i style="background:var(--line)"></i>إحماء وتهدئة</span></div>
+      <div class="steps">
+        <time>٥–١٠ د</time><span>إحماء: هرولة خفيفة.</span>
+        <time>٤ د</time><span>قوي: نبضك بين ١٧٧ و١٨٧. آخر دقيقتين المفروض تكون صعبة.</span>
+        <time>٣ د</time><span>خفيف: هرولة أو مشي سريع، لين تبدأ الفترة الجاية.</span>
+        <time>× ٤</time><span>كرر القوي والخفيف لين تكمل ٤ فترات قوية.</span>
+        <time>٥ د</time><span>تهدئة: مشي.</span>
+      </div>
+      <p class="note">أقصى نبضك تقريباً ١٩٧، و١٧٧–١٨٧ هي ٩٠–٩٥٪ منه. <b>اضبط السرعة على النبض:</b> لو تعدّى ١٨٧ نزّل السرعة ٠٫٣ وكمّل الفترة، ولو ما وصل ١٧٧ بآخر دقيقتين زدها ٠٫٣ المرة الجاية.</p>
+    </div>
+
+    <div class="card">
+      <h3>التدرج: كيف تزيد الأوزان</h3>
+      <p>ثبّت الوزن وزد العدات لين توصل أعلى النطاق بكل المجموعات، بعدها زد الوزن (٢–٢٫٥ كغ للعلوي، ٥ كغ للسفلي) وارجع لأقل النطاق.</p>
+      <p class="note">مثال: جهاز صدر مائل، ٣ × ٨–١٢</p>
+      <div class="tbl"><table>
+        <tr><th>الأسبوع</th><th>الوزن</th><th>العدات</th></tr>
+        <tr><td>١</td><td>٤٠ كغ</td><td>٨، ٨، ٧</td></tr>
+        <tr><td>٢</td><td>٤٠ كغ</td><td>٩، ٩، ٨</td></tr>
+        <tr><td>٣</td><td>٤٠ كغ</td><td>١٠، ١٠، ٩</td></tr>
+        <tr><td>٤</td><td>٤٠ كغ</td><td>١٢، ١١، ١٠</td></tr>
+        <tr><td>٥</td><td>٤٠ كغ</td><td>١٢، ١٢، ١٢ ← زِد الوزن</td></tr>
+        <tr><td>٦</td><td>٤٥ كغ</td><td>٩، ٨، ٨</td></tr>
+      </table></div>
+    </div>
+
+    <div class="card">
+      <h3>الدورة وأسبوع التخفيف</h3>
+      <ul class="plain">
+        <li><b>أسبوع ١–٢:</b> رجوع تدريجي، مجموعتين و٣ عدات احتياط.</li>
+        <li><b>أسبوع ٣–٦:</b> البرنامج كامل، ١–٢ عدة احتياط.</li>
+        <li><b>أسبوع ٧:</b> تخفيف: نفس التمارين والأوزان، نص المجموعات، و٣–٤ عدات احتياط.</li>
+        <li><b>أسبوع ٨ وطالع:</b> كرر، وزد مجموعة للعضلة اللي تحسها متأخرة.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>النوم والانتظام</h3>
+      <p>نم ٨–١٠ ساعات (من ٩:٣٠ لين ٦). ليلة وحدة بدون نوم نزّلت بناء العضل ١٨٪ في دراسة.</p>
+      <ul class="plain">
+        <li>قاعدة "لا تفوّت مرتين": لو فاتك يوم، اليوم اللي بعده إجباري.</li>
+        <li>تعبان أو مشغول؟ سوّ أول تمرينين بس. جلسة قصيرة أحسن من صفر.</li>
+        <li>أول ٤ أسابيع ركّز على الحضور، مو على الأوزان.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ الأكل ============ -->
+  <section class="view" data-view="food" id="v-food" hidden>
+    <div class="hero" id="meal-now">
+      <div class="big-plate py" data-kg="١٥" aria-hidden="true" style="--pc:var(--yellow)"></div>
+      <p class="eyebrow" id="mn-when">الوجبة الجاية · ٦:٠٠ ص</p>
+      <h2 id="mn-name">الفطور</h2>
+      <p class="tag2" id="mn-tag">قبل الدوام · ٧٠٠ سعرة</p>
+      <div class="mx" id="mn-mx"><span class="m p"><b>٤٠</b>غ بروتين</span><span class="m c"><b>٨٥</b>غ كارب</span><span class="m f"><b>٢٢</b>غ دهون</span></div>
+      <p class="tip" id="mn-tip">مثلاً: ٤ بيضات + ١٢٠ غ خبز بر + ٢٥ غ تمر + خيار وطماط. لازم يشيلك ٧ ساعات. القهوة أو الشاهي بعده بساعة على الأقل.</p>
+    </div>
+    <div class="card">
+      <h3>أرقامك اليومية</h3>
+      <div class="tiles">
+        <div class="tile"><b>٢٥٠٠</b><span>سعرة</span></div>
+        <div class="tile p"><b>١٥٠</b><span>غ بروتين</span></div>
+        <div class="tile c"><b>٣٣٠</b><span>غ كارب</span></div>
+        <div class="tile f"><b>٦٥</b><span>غ دهون</span></div>
+      </div>
+      <div class="split" aria-hidden="true"><i class="p" style="flex:600"></i><i class="c" style="flex:1320"></i><i class="f" style="flex:585"></i></div>
+      <div class="legend"><span><i class="p"></i>بروتين ٢٤٪ من السعرات</span><span><i class="c"></i>كارب ٥٣٪</span><span><i class="f"></i>دهون ٢٣٪</span></div>
+      <p class="note">قريب من سعرات الثبات، والبروتين عالي (٢٫١ غ لكل كيلو). المتوقع: وزنك ثابت أو ينزل ببطء، خصرك يصغر، وأوزانك بالجيم تطلع.</p>
+    </div>
+
+    <div class="card">
+      <h3>يومك من الصبح للنوم</h3>
+      <p class="note">الأكل يتغير كل يوم، والثابت هو هالكميات. ارسل لي الأكل الموجود وأرتبه لك عليها.</p>
+      <ol class="timeline"><li class="tl meal" data-key="breakfast"><time>٦:٠٠ ص</time><div class="tl-b">
+          <div class="tl-h"><h4>الفطور</h4><span class="tag">قبل الدوام</span><span class="kcal">٧٠٠ سعرة</span></div>
+          <div class="mx"><span class="m p"><b>٤٠</b>غ بروتين</span><span class="m c"><b>٨٥</b>غ كارب</span><span class="m f"><b>٢٢</b>غ دهون</span></div>
+          <p>مثلاً: ٤ بيضات + ١٢٠ غ خبز بر + ٢٥ غ تمر + خيار وطماط. لازم يشيلك ٧ ساعات. القهوة أو الشاهي بعده بساعة على الأقل.</p></div></li><li class="tl block school" data-key="school"><time>٧:٠٠ ص – ١:٠٠ م</time><div class="tl-b"><div class="tl-h"><h4>الدوام</h4></div><p>ما فيه أكل. موية، وحليب أو لبن بالفسحة لو تقدر.</p></div></li><li class="tl meal big" data-key="lunch"><time>١:٣٠ م</time><div class="tl-b">
+          <div class="tl-h"><h4>الغداء</h4><span class="tag">أكبر وجبة</span><span class="kcal">٧٨٠ سعرة</span></div>
+          <div class="mx"><span class="m p"><b>٤٠</b>غ بروتين</span><span class="m c"><b>١٠٥</b>غ كارب</span><span class="m f"><b>٢٢</b>غ دهون</span></div>
+          <p>يجي بعد أطول فترة بدون أكل، فوظيفته يشبعك ويعوض الدوام. مرتين بالأسبوع خله لحم أحمر أو كبدة مع ليمون أو سلطة طماط، وأخّر الشاهي ساعة بعده.</p></div></li><li class="tl meal" data-key="pre"><time>٥:٠٠ م</time><div class="tl-b">
+          <div class="tl-h"><h4>سناك قبل التمرين</h4><span class="tag">خفيف</span><span class="kcal">٣٠٥ سعرة</span></div>
+          <div class="mx"><span class="m p"><b>١٥</b>غ بروتين</span><span class="m c"><b>٥٠</b>غ كارب</span><span class="m f"><b>٥</b>غ دهون</span></div>
+          <p>كارب سهل الهضم (خبز أبيض، موز، تمر) وقليل دهون عشان معدتك.</p></div></li><li class="tl block train" data-key="train"><time>٦:١٥ – ٧:٣٠ م</time><div class="tl-b"><div class="tl-h"><h4>التمرين</h4></div><p>موية بس.</p></div></li><li class="tl meal" data-key="post"><time>٧:٣٠ م</time><div class="tl-b">
+          <div class="tl-h"><h4>سناك بعد التمرين</h4><span class="tag">على طول</span><span class="kcal">٢٧٥ سعرة</span></div>
+          <div class="mx"><span class="m p"><b>٢٠</b>غ بروتين</span><span class="m c"><b>٤٠</b>غ كارب</span><span class="m f"><b>٤</b>غ دهون</span></div>
+          <p>شي سريع: علبة لبن ندى اليوناني ٣٣٠ مل + ٣ تمرات.</p></div></li><li class="tl meal" data-key="dinner"><time>٨:٣٠ م</time><div class="tl-b">
+          <div class="tl-h"><h4>العشاء</h4><span class="tag">آخر وجبة</span><span class="kcal">٤٤٥ سعرة</span></div>
+          <div class="mx"><span class="m p"><b>٣٥</b>غ بروتين</span><span class="m c"><b>٥٠</b>غ كارب</span><span class="m f"><b>١٢</b>غ دهون</span></div>
+          <p>حط فيه ألبان (لبن، زبادي، جبن)، بروتين بطيء الهضم ينفعك وأنت نايم.</p></div></li><li class="tl block sleep" data-key="sleep"><time>٩:٣٠ م</time><div class="tl-b"><div class="tl-h"><h4>النوم</h4></div><p>٨ ساعات ونص، وتصحى ٦.</p></div></li></ol>
+      <div class="total">المجموع: ١٥٠ غ بروتين، ٣٣٠ غ كارب، ٦٥ غ دهون (٢٥٠٥ سعرة)</div>
+      <p class="note"><b>لو فاتتك وجبة:</b> زد بروتينها على الوجبة اللي بعدها. المهم مجموع اليوم.</p>
+    </div>
+
+
+    <div class="card">
+      <h3>كم تاكل عشان توصل الأرقام</h3>
+      <div class="tbl"><table class="eq">
+        <tr><td><span class="m p"><b>٣٠</b> غ بروتين</span></td><td>١٠٠ غ صدر دجاج مطبوخ، أو ٥ بيضات، أو علبتين تونة صغار (١٢٠ غ مصفّاة)</td></tr>
+        <tr><td><span class="m c"><b>٣٠</b> غ كارب</span></td><td>١٠٠ غ رز مطبوخ، أو رغيف خبز عربي ٦٠ غ، أو ٤ تمرات (٤٠ غ)</td></tr>
+        <tr><td><span class="m f"><b>١٠</b> غ دهون</span></td><td>ملعقتين صغار زيت زيتون، أو ٢٠ غ مكسرات</td></tr>
+      </table></div>
+      <p class="note">الأوزان للأكل وهو مطبوخ، والأرقام تقريبية.</p>
+    </div>
+
+    <div class="card">
+      <h3>بدائل بنفس الوظيفة</h3>
+      <div class="tbl"><table>
+        <tr><th>بدل</th><th>خذ</th></tr>
+        <tr><td>صدر الدجاج</td><td>لحم قليل الدهن، سمك، تونة، روبيان</td></tr>
+        <tr><td>الرز</td><td>مكرونة، بطاطس، برغل، جريش</td></tr>
+        <tr><td>الخبز</td><td>توست بر، صامولي، تورتيلا</td></tr>
+        <tr><td>اللبن اليوناني</td><td>لبن، جبن قريش، سكوب بروتين مع حليب</td></tr>
+        <tr><td>البيض</td><td>بياض بيض، جبن، لبنة مع زيت</td></tr>
+      </table></div>
+      <p class="note"><b>الخبز:</b> البر (الأسمر) أفضل لأنه يشبّع أطول. قبل التمرين الأبيض أفضل لأنه يتهضم أسرع. <b>الكبسة:</b> عادي، قدّر الربع دجاج بـ٣٥–٤٠ غ بروتين وانتبه للرز والدهن.</p>
+    </div>
+
+    <div class="card">
+      <h3>المكملات</h3>
+      <div class="supp">
+        <div><b>كرياتين</b><span class="verdict v-wait">أجّله لين ١٨</span><p>الأكاديمية الأمريكية لطب الأطفال توصي ضده للمراهقين.</p></div>
+        <div><b>بروتين واي</b><span class="verdict v-ok">اختياري</span><p>أكل مريح بس. لو ما وصلت ١٥٠ غ بروتين، سكوب ٢٥–٣٠ غ يكمّلها.</p></div>
+        <div><b>كافيين، بري-ورك أوت، مشروبات طاقة</b><span class="verdict v-no">تجنبها</span><p>حدك ١٠٠ ملغ كافيين باليوم، وعلبة مشروب طاقة صغيرة فيها ٧٥–٨٠ ملغ.</p></div>
+        <div><b>فيتامين د</b><span class="verdict v-test">حلّل أول</span><p>النقص منتشر بالسعودية (حوالي ٦٠٪). خذه حسب التحليل والطبيب.</p></div>
+        <div><b>BCAA</b><span class="verdict v-no">لا تشتريه</span><p>ما يضيف شي إذا بروتينك اليومي كافي.</p></div>
+      </div>
+      <p class="note">قبل أي مكمل، كلّم أهلك أو طبيبك.</p>
+    </div>
+  </section>
+
+  <!-- ============ التطور ============ -->
+  <section class="view" data-view="progress" id="v-progress" hidden>
+    <div class="hero" id="log-hero">
+      <div class="big-plate" data-kg="٢٠" aria-hidden="true" style="--pc:var(--blue)"></div>
+      <p class="eyebrow" id="lg-date">اليوم</p>
+      <h2 id="lg-title">سحب</h2>
+      <p class="sub" id="lg-sub">عبّي الوزن والعدات بعد كل تمرين واضغط احفظ.</p>
+    </div>
+    <div class="daypick" id="daypick" role="group" aria-label="جلسة اليوم"></div>
+
+    <div class="card" id="c-today-weight">
+      <div class="qw">
+        <div><h3>وزنك اليوم</h3><p class="note" id="qw-note">الصبح قبل الأكل، بعد الحمام.</p></div>
+        <form class="qw-f" id="f-qw" novalidate><input id="qw-in" inputmode="decimal" placeholder="٠٠٫٠" aria-label="وزنك اليوم بالكيلو" autocomplete="off"><button type="submit">احفظ</button></form>
+      </div>
+      <span class="form-msg" id="qw-msg" role="status"></span>
+    </div>
+
+    <div class="card" id="c-log">
+      <div class="lg-head"><h3>تمارين اليوم</h3></div>
+      <div id="logger"></div>
+    </div>
+
+    <div class="sec-h"><h2>السجل</h2><span>كل اللي سجّلته</span></div>
+    <p class="note" id="db-status">كل اللي تسجّله ينحفظ في هالجوال، ويشتغل بدون نت.</p>
+
+    <div class="card" id="c-cardio">
+      <h3>اللياقة (الكارديو)</h3>
+      <p class="note">الساعة تقيس النبض زين، بس سرعتها ومسافتها على السير مو دقيقة. فنسجّل سرعة السير من شاشته، ونبض كل فترة من الساعة.</p>
+      <p class="note"><b>التحسن:</b> نفس السرعة بنبض أقل (مثلاً آخر فترة تنزل من ٢٠٠–٢١٠ إلى ١٧٠–١٨٠)، أو سرعة أعلى بنفس النبض.</p>
+      <div class="log" id="list-cardio"><div class="empty">يحمّل جلسات الكارديو…</div></div>
+      <details class="add" id="cardio-add" data-write>
+        <summary>+ سجّل جلسة</summary>
+        <form class="f" id="f-cardio" novalidate>
+          <label>التاريخ<input id="fc-date" name="date" type="date" required></label>
+          <label>سرعة الراحة<input id="fc-rest" name="rest" inputmode="decimal" placeholder="٣٫٥"></label>
+          <div class="ivin">
+            <div class="ivin-h"><span></span><span>السرعة</span><span>النبض من</span><span>إلى</span></div>
+            <div class="ivin-r"><b>ف١</b><input name="s0" inputmode="decimal" placeholder="٥٫٧" aria-label="الفترة ١: السرعة"><input name="l0" inputmode="numeric" placeholder="١٧٠" aria-label="الفترة ١: النبض من"><input name="h0" inputmode="numeric" placeholder="١٨٠" aria-label="الفترة ١: النبض إلى"></div>
+            <div class="ivin-r"><b>ف٢</b><input name="s1" inputmode="decimal" aria-label="الفترة ٢: السرعة"><input name="l1" inputmode="numeric" aria-label="الفترة ٢: النبض من"><input name="h1" inputmode="numeric" aria-label="الفترة ٢: النبض إلى"></div>
+            <div class="ivin-r"><b>ف٣</b><input name="s2" inputmode="decimal" aria-label="الفترة ٣: السرعة"><input name="l2" inputmode="numeric" aria-label="الفترة ٣: النبض من"><input name="h2" inputmode="numeric" aria-label="الفترة ٣: النبض إلى"></div>
+            <div class="ivin-r"><b>ف٤</b><input name="s3" inputmode="decimal" aria-label="الفترة ٤: السرعة"><input name="l3" inputmode="numeric" aria-label="الفترة ٤: النبض من"><input name="h3" inputmode="numeric" aria-label="الفترة ٤: النبض إلى"></div>
+          </div>
+          <p class="tipline">لو ما غيّرت السرعة، اكتبها بأول فترة بس. سوّيت ٣ فترات؟ خل الرابعة فاضية.</p>
+          <label>النبض لما خلّصت<input id="fc-from" name="dropFrom" inputmode="numeric" placeholder="اختياري"></label>
+          <label>النبض بعد دقيقتين<input id="fc-to" name="dropTo" inputmode="numeric" placeholder="اختياري"></label>
+          <div class="actions"><button type="submit">احفظ الجلسة</button><span class="form-msg" role="status"></span></div>
+        </form>
+      </details>
+    </div>
+
+    <div class="card" id="c-lifts">
+      <h3>الأوزان بالجيم</h3>
+      <p class="note">كل تمرين لحاله، والأحدث فوق. تنضاف من «تمارين اليوم» فوق.</p>
+      <div class="log" id="list-lifts"><div class="empty">يحمّل الأوزان…</div></div>
+    </div>
+
+    <div class="card" id="c-body">
+      <h3>الجسم</h3>
+      <div id="list-body" class="log"><div class="empty">يحمّل القياسات…</div></div>
+      <details class="add" data-write>
+        <summary>+ سجّل قياس</summary>
+        <form class="f" id="f-body" novalidate>
+          <label>التاريخ<input id="fb-date" name="date" type="date" required></label>
+          <label>الوزن (كغ)<input id="fb-weight" name="weight" inputmode="decimal" placeholder="٠٠٫٠"></label>
+          <label class="full">الخصر عند السرة (سم)، اختياري<input id="fb-waist" name="waist" inputmode="decimal" placeholder="٨٠"></label>
+          <div class="actions"><button type="submit">احفظ</button><span class="form-msg" role="status"></span></div>
+        </form>
+      </details>
+    </div>
+
+    <div class="card" id="c-backup">
+      <h3>نسخة احتياطية</h3>
+      <p class="note">سجلّك محفوظ في هالجوال بس. صدّره كل أسبوع واحفظه في الملفات، وتقدر ترجعه لو انمسح أو غيّرت جوالك.</p>
+      <div class="lg-a"><button type="button" class="save" id="bk-export">صدّر السجل</button><label class="save" style="cursor:pointer">استرجع من ملف<input type="file" id="bk-import" accept="application/json,.json" hidden></label></div>
+      <span class="form-msg" id="bk-msg" role="status"></span>
+    </div>
+
+    <div class="card">
+      <h3>وش تقيس ومتى</h3>
+      <div class="tbl"><table>
+        <tr><th>وش</th><th>كل كم</th><th>كيف</th></tr>
+        <tr><td>الوزن</td><td>كل يوم</td><td>الصبح قبل الأكل، والحكم على متوسط الأسبوع</td></tr>
+        <tr><td>الأوزان والعدات</td><td>كل جلسة</td><td>سجّلها هنا أو ارسلها لي</td></tr>
+        <tr><td>الكارديو</td><td>كل ٤×٤</td><td>سرعة السير ونبض كل فترة (من–إلى)</td></tr>
+        <tr><td>الخصر</td><td>كل أسبوعين</td><td>شريط قياس عند السرة</td></tr>
+        <tr><td>صور</td><td>كل ٤ أسابيع</td><td>نفس الإضاءة والزاوية والوقت</td></tr>
+      </table></div>
+      <h3 style="margin-top:6px">إذا التقدم وقف</h3>
+      <ul class="plain">
+        <li>الخصر ما يصغر والقوة ثابتة ٣ أسابيع ← نقّص ١٥٠–٢٠٠ سعرة أو زد خطواتك.</li>
+        <li>الوزن ينزل أسرع من نص كيلو بالأسبوع ← زد ٢٠٠ سعرة.</li>
+        <li>الأوزان بالجيم واقفة والخصر ينزل ← راجع النوم والقرب من الفشل، أو خذ أسبوع تخفيف.</li>
+      </ul>
+    </div>
+  </section>
+  </main>
+
+  <footer>صور التمارين من Free Exercise DB (ملكية عامة)، والفيديوهات من MuscleWiki. بعض الأجهزة صورتها على الكيبل أو البار لأنها نفس الحركة. هذي الخطة معلومات عامة مو استشارة طبية؛ لو عندك إصابة أو مرض، كلّم طبيبك.</footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script>
+/* local, offline database: same small API the page used, stored in this phone */
+(() => {
+  const KEY = "gymdb:v1";
+  const SEED = {"cardio": [{"id": "2026-10-28-4x4", "best": "4:10", "created": 1793170000000, "date": "2026-10-28", "dropFrom": 136, "dropTo": 111, "hrAvg": 162, "hrMax": 196, "kind": "جري داخلي، ٤×٤ (أول مرة)", "km": 4.74, "pace": "7:18", "time": "34:34"}, {"id": "2026-11-03-4x4", "created": 1793721600000, "date": "2026-11-03", "hi": [180, 190, 200, 210], "kind": "٤×٤ على السير", "lo": [170, 180, 190, 200], "rest": 3.5, "sp": [5.7, 5.7, 5.7, 5.7]}], "lifts": [{"id": "2026-11-02_1-0", "created": 1793635259105, "date": "2026-11-02", "day": "سفلي", "exercise": "سكوات بالبار", "reps": "8, 8, 8", "sets": [8, 8, 8], "weight": 80}, {"id": "2026-11-02_1-1", "created": 1793634651306, "date": "2026-11-02", "day": "سفلي", "exercise": "جهاز الظهر السفلي (هايبر اكستنشن)", "reps": "8, 8, 8", "sets": [8, 8, 8], "weight": 20}, {"id": "2026-11-02_1-2", "created": 1793635490281, "date": "2026-11-02", "day": "سفلي", "exercise": "ليق بريس", "reps": "8, 8, 10", "sets": [8, 8, 10], "weight": 100}, {"id": "2026-11-02_1-3", "created": 1793636406331, "date": "2026-11-02", "day": "سفلي", "exercise": "جهاز ثني أرجل جالس", "reps": "8, 8, 8", "sets": [8, 8, 8], "weight": 94}, {"id": "2026-11-02_1-4", "created": 1793636793481, "date": "2026-11-02", "day": "سفلي", "exercise": "جهاز سمانة واقف", "reps": "8, 8, 8, 8", "sets": [8, 8, 8, 8], "weight": 150}, {"id": "2026-11-08_0-0", "created": 1794155267886, "date": "2026-11-08", "day": "علوي", "exercise": "بنش بريس بالبار", "reps": "6, 6, 6", "sets": [6, 6, 6], "weight": 20}, {"id": "2026-11-08_0-1", "created": 1794155712987, "date": "2026-11-08", "day": "علوي", "exercise": "جهاز تجديف جالس بمسند صدر", "reps": "6, 8, 6", "sets": [6, 8, 6], "weight": 80}, {"id": "2026-11-08_0-2", "created": 1794157327888, "date": "2026-11-08", "day": "علوي", "exercise": "جهاز صدر مائل", "reps": "6, 6, 6", "sets": [6, 6, 6], "weight": 30}, {"id": "2026-11-08_0-3", "created": 1794156783992, "date": "2026-11-08", "day": "علوي", "exercise": "سحب أمامي (لات بول داون)", "reps": "6, 6, 6", "sets": [6, 6, 6], "weight": 42.5}, {"id": "2026-11-08_0-4", "created": 1794157326759, "date": "2026-11-08", "day": "علوي", "exercise": "رفرفة جانبي بالدمبل واقف", "reps": "12, 12, 12", "sets": [12, 12, 12], "weight": 8}, {"id": "2026-11-08_0-5", "created": 1794157629413, "date": "2026-11-08", "day": "علوي", "exercise": "جهاز بايسبس", "reps": "15, 12", "sets": [15, 12], "weight": 52}, {"id": "2026-11-08_0-6", "created": 1794157884387, "date": "2026-11-08", "day": "علوي", "exercise": "ترايسبس كيبل بالحبل (بوش داون)", "reps": "12, 10", "sets": [12, 10], "weight": 25}], "body": []};
+  let data = null;
+  try { data = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  if (!data || typeof data !== "object") data = SEED;
+  ["cardio", "lifts", "body"].forEach(c => { if (!Array.isArray(data[c])) data[c] = []; });
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) { const err = new Error("full"); err.code = "quota_exceeded"; throw err; } };
+  save();
+  try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
+  const subs = {};
+  const emit = c => (subs[c] || []).forEach(cb => cb({ docs: data[c].map(d => ({ id: d.id, data: () => { const { id, ...rest } = d; return rest; } })) }));
+  const put = (c, id, d) => { data[c] = data[c].filter(x => x.id !== id); data[c].push({ ...d, id }); save(); emit(c); };
+  const db = {
+    collection: c => ({
+      onSnapshot(cb) { (subs[c] = subs[c] || []).push(cb); setTimeout(() => cb({ docs: data[c].map(d => ({ id: d.id, data: () => { const { id, ...rest } = d; return rest; } })) }), 0); return () => {}; },
+      async add(d) { put(c, Date.now().toString(36) + Math.random().toString(36).slice(2, 6), d); },
+      doc: id => ({ async set(d) { put(c, id, d); }, async delete() { data[c] = data[c].filter(x => x.id !== id); save(); emit(c); } }),
+    }),
+  };
+  window.claude = { use: async n => n === "db" ? db : { can: async () => true } };
+  window.gymBackup = {
+    file() {
+      const d = new Date(), iso = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      return new File([JSON.stringify({ app: "gym", v: 1, saved: iso, data }, null, 1)], "gym-backup-" + iso + ".json", { type: "application/json" });
+    },
+    restore(obj) {
+      const d = obj && obj.data ? obj.data : obj;
+      if (!d || !["cardio", "lifts", "body"].every(c => Array.isArray(d[c]))) throw new Error("bad");
+      data = { cardio: d.cardio, lifts: d.lifts, body: d.body }; save(); ["cardio", "lifts", "body"].forEach(emit);
+    },
+  };
+})();
+</script>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const DIG = "٠١٢٣٤٥٦٧٨٩", FA = "۰۱۲۳۴۵۶۷۸۹";
+  const ar = s => String(s).replace(/[0-9]/g, d => DIG[d]);
+  const arN = n => ar(String(Math.round(n * 100) / 100).replace(".", "٫"));
+  const west = s => String(s ?? "").trim().replace(/[٠-٩]/g, d => DIG.indexOf(d)).replace(/[۰-۹]/g, d => FA.indexOf(d));
+  const num = s => { const t = west(s).replace(/[٫,]/g, "."); if (t === "") return null; const n = Number(t); return Number.isFinite(n) ? n : null; };
+  const clock = s => { const t = west(s).replace(/[٫.,]/g, ":"); return t || null; };
+  const secs = t => { if (!t || !/^\d+(:\d+)+$/.test(t)) return null; return t.split(":").reduce((a, x) => a * 60 + Number(x), 0); };
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const WD = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+  const WS = ["أحد", "اثنين", "ثلاثاء", "أربعاء", "خميس", "جمعة", "سبت"];
+  const parseISO = iso => { const [y, m, d] = String(iso).split("-").map(Number); return new Date(y, (m || 1) - 1, d || 1); };
+  const fmtDate = iso => { const dt = parseISO(iso); if (isNaN(dt)) return String(iso); return WD[dt.getDay()] + " " + ar(dt.getDate() + "/" + (dt.getMonth() + 1)); };
+  const short = iso => { const dt = parseISO(iso); return ar(dt.getDate() + "/" + (dt.getMonth() + 1)); };
+  const isoOf = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  const TODAY = isoOf(new Date());
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+    del(k) { try { localStorage.removeItem(k); } catch (e) {} },
+  };
+  const dur = m => {
+    const unit = (n, one, two, few, many) => n === 1 ? one : n === 2 ? two : (n <= 10 ? ar(n) + " " + few : ar(n) + " " + many);
+    const h = Math.floor(m / 60), mm = m % 60;
+    const ms = unit(mm, "دقيقة", "دقيقتين", "دقايق", "دقيقة");
+    if (!h) return ms;
+    return unit(h, "ساعة", "ساعتين", "ساعات", "ساعة") + (mm ? " و" + ms : "");
+  };
+
+  const PROG = [{"t": "علوي", "m": "صدر، ظهر، أكتاف، ذراع", "ex": [{"n": "بنش بريس بالبار", "sr": "٣ × ٦–٨"}, {"n": "جهاز تجديف جالس بمسند صدر", "sr": "٣ × ٨–١٠"}, {"n": "جهاز صدر مائل", "sr": "٣ × ٨–١٢"}, {"n": "سحب أمامي (لات بول داون)", "sr": "٣ × ٨–١٢"}, {"n": "رفرفة جانبي بالدمبل واقف", "sr": "٣ × ١٢–٢٠"}, {"n": "جهاز بايسبس", "sr": "٢ × ١٠–١٥"}, {"n": "ترايسبس كيبل بالحبل (بوش داون)", "sr": "٢ × ١٠–١٥"}]}, {"t": "سفلي", "m": "فخذ أمامي وخلفي، مؤخرة، سمانة، بطن", "ex": [{"n": "سكوات بالبار", "sr": "٣ × ٦–٨"}, {"n": "جهاز الظهر السفلي (هايبر اكستنشن)", "sr": "٣ × ١٠–١٥"}, {"n": "ليق بريس", "sr": "٣ × ١٠–١٢"}, {"n": "جهاز ثني أرجل جالس", "sr": "٣ × ١٠–١٥"}, {"n": "جهاز سمانة واقف", "sr": "٤ × ١٠–١٥"}, {"n": "جهاز بطن (كرنش)", "sr": "٣ × ١٠–١٥"}]}, {"t": "دفع", "m": "صدر، أكتاف، ترايسبس", "ex": [{"n": "جهاز أكتاف (شولدر بريس)", "sr": "٣ × ٨–١٠"}, {"n": "جهاز صدر مستوي", "sr": "٣ × ٨–١٢"}, {"n": "جهاز تفتيح صدر (بيك ديك)", "sr": "٣ × ١٢–١٥"}, {"n": "رفرفة جانبي كيبل", "sr": "٤ × ١٢–٢٠"}, {"n": "ترايسبس فوق الرأس بالكيبل", "sr": "٣ × ١٠–١٥"}]}, {"t": "سحب", "m": "ظهر، كتف خلفي، بايسبس", "ex": [{"n": "عقلة (بجهاز المساعدة إذا احتجت)", "sr": "٣ × ٦–١٠"}, {"n": "تجديف كيبل جالس", "sr": "٣ × ١٠–١٢"}, {"n": "جهاز تجديف بيد وحدة", "sr": "٢ × ١٠–١٢"}, {"n": "جهاز كتف خلفي (ريفيرس بيك ديك)", "sr": "٣ × ١٢–٢٠"}, {"n": "بايسبس كيبل", "sr": "٣ × ١٠–١٥"}, {"n": "هامر كيرل بالحبل", "sr": "٢ × ١٠–١٥"}]}, {"t": "أرجل", "m": "فخذ أمامي وخلفي، مؤخرة، سمانة، بطن", "ex": [{"n": "جهاز هاك سكوات", "sr": "٣ × ٨–١٢"}, {"n": "هيب ثرست (جهاز أو بار)", "sr": "٣ × ٨–١٢"}, {"n": "جهاز ثني أرجل منبطح", "sr": "٣ × ١٠–١٥"}, {"n": "جهاز مد أرجل", "sr": "٣ × ١٢–١٥"}, {"n": "جهاز سمانة جالس", "sr": "٤ × ١٢–٢٠"}, {"n": "رفع أرجل (كابتن تشير)", "sr": "٣ × ١٠–١٥"}]}];
+  const MEALS = [{"key": "breakfast", "from": 360, "time": "٦:٠٠ ص", "name": "الفطور", "tag": "قبل الدوام", "kcal": 700, "p": 40, "c": 85, "f": 22, "tip": "مثلاً: ٤ بيضات + ١٢٠ غ خبز بر + ٢٥ غ تمر + خيار وطماط. لازم يشيلك ٧ ساعات. القهوة أو الشاهي بعده بساعة على الأقل."}, {"key": "lunch", "from": 810, "time": "١:٣٠ م", "name": "الغداء", "tag": "أكبر وجبة", "kcal": 780, "p": 40, "c": 105, "f": 22, "tip": "يجي بعد أطول فترة بدون أكل، فوظيفته يشبعك ويعوض الدوام. مرتين بالأسبوع خله لحم أحمر أو كبدة مع ليمون أو سلطة طماط، وأخّر الشاهي ساعة بعده."}, {"key": "pre", "from": 1020, "time": "٥:٠٠ م", "name": "سناك قبل التمرين", "tag": "خفيف", "kcal": 305, "p": 15, "c": 50, "f": 5, "tip": "كارب سهل الهضم (خبز أبيض، موز، تمر) وقليل دهون عشان معدتك."}, {"key": "post", "from": 1170, "time": "٧:٣٠ م", "name": "سناك بعد التمرين", "tag": "على طول", "kcal": 275, "p": 20, "c": 40, "f": 4, "tip": "شي سريع: علبة لبن ندى اليوناني ٣٣٠ مل + ٣ تمرات."}, {"key": "dinner", "from": 1230, "time": "٨:٣٠ م", "name": "العشاء", "tag": "آخر وجبة", "kcal": 445, "p": 35, "c": 50, "f": 12, "tip": "حط فيه ألبان (لبن، زبادي، جبن)، بروتين بطيء الهضم ينفعك وأنت نايم."}];
+  const SCHED = [0, 1, "cardio", 2, 3, "rest", 4];
+
+  /* ---------- views ---------- */
+  const VIEWS = ["train", "food", "progress"];
+  function show(v, scroll) {
+    if (!VIEWS.includes(v)) v = "train";
+    $$(".view").forEach(s => s.hidden = s.dataset.view !== v);
+    $$(".tabs a").forEach(a => { const on = a.dataset.view === v; a.classList.toggle("on", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
+    if (v === "food") mealNow();
+    if (scroll) window.scrollTo({ top: 0 });
+  }
+  window.addEventListener("hashchange", () => show(location.hash.slice(1), true));
+
+  /* ---------- training: today + week ---------- */
+  function openDay(i) {
+    const d = $("#day-" + i); if (!d) return;
+    d.open = true;
+    d.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  }
+  const goCardio = () => $("#cardio").scrollIntoView({ behavior: "smooth", block: "start" });
+  function setupToday() {
+    const now = new Date(), wd = now.getDay(), s = SCHED[wd];
+    $("#hero-eyebrow").textContent = "اليوم · " + WD[wd] + " " + ar(now.getDate() + "/" + (now.getMonth() + 1));
+    const go = $("#hero-go"), log = $("#hero-log");
+    if (typeof s === "number") {
+      $("#hero-title").textContent = PROG[s].t;
+      $("#hero-sub").textContent = PROG[s].m + " · " + ar(PROG[s].ex.length) + " تمارين";
+      go.textContent = "افتح تمارين اليوم"; go.onclick = () => openDay(s);
+      log.textContent = "سجّل أوزانك";
+      $("#day-" + s)?.classList.add("today");
+    } else if (s === "cardio") {
+      $("#hero-title").textContent = "راحة + ٤×٤";
+      $("#hero-sub").textContent = "جري ≈ ٣٥ دقيقة، والفترات القوية نبضك فيها ١٧٧–١٨٧";
+      go.textContent = "طريقة الـ٤×٤"; go.onclick = goCardio;
+      log.textContent = "سجّل الجلسة";
+    } else {
+      $("#hero-title").textContent = "راحة";
+      $("#hero-sub").textContent = "ريّح جسمك ونم بدري.";
+      go.textContent = "الكارديو"; go.onclick = goCardio;
+      log.textContent = "سجّل وزنك";
+    }
+    const week = $("#week");
+    week.innerHTML = SCHED.map((x, i) => {
+      const label = typeof x === "number" ? PROG[x].t : (x === "cardio" ? "٤×٤" : "راحة");
+      const cls = (typeof x === "number" ? "" : "rest") + (i === wd ? " today" : "");
+      return '<button type="button" class="' + cls.trim() + '" data-i="' + i + '"><small>' + WS[i] + "</small><b>" + label + "</b></button>";
+    }).join("");
+    week.addEventListener("click", ev => {
+      const b = ev.target.closest("button"); if (!b) return;
+      const x = SCHED[Number(b.dataset.i)];
+      typeof x === "number" ? openDay(x) : goCardio();
+    });
+  }
+
+  /* ---------- food: the meal that's on now ---------- */
+  function mealNow() {
+    const now = new Date(), t = now.getHours() * 60 + now.getMinutes(), wd = now.getDay();
+    const weekend = wd === 5 || wd === 6;
+    $$(".tl").forEach(li => { li.classList.remove("now", "next"); li.querySelector(".badge")?.remove(); });
+    const school = $('.tl[data-key="school"]'); if (school) school.hidden = weekend;
+    let mode, item = MEALS.find(m => t >= m.from && t < m.from + 40);
+    if (item) mode = "now";
+    else if (t >= 1290 || t < 300) { mode = "sleep"; item = MEALS[0]; }
+    else { item = MEALS.find(m => m.from > t); mode = item ? "next" : "sleep"; if (!item) item = MEALS[0]; }
+    let when;
+    if (mode === "now") when = "الحين · " + item.time;
+    else if (mode === "sleep") when = "وقت النوم · الوجبة الجاية بكرة " + item.time;
+    else {
+      const inSchool = !weekend && t >= 420 && t < 780;
+      when = (inSchool ? "بالدوام · " : "") + "الوجبة الجاية · " + item.time + " · بعد " + dur(item.from - t);
+    }
+    $("#mn-when").textContent = when;
+    $("#mn-name").textContent = item.name;
+    $("#mn-tag").textContent = item.tag + " · " + ar(item.kcal) + " سعرة";
+    $("#mn-mx").innerHTML = '<span class="m p"><b>' + ar(item.p) + '</b>غ بروتين</span><span class="m c"><b>' + ar(item.c) + '</b>غ كارب</span><span class="m f"><b>' + ar(item.f) + "</b>غ دهون</span>";
+    $("#mn-tip").textContent = item.tip;
+    const li = $('.tl[data-key="' + item.key + '"]');
+    if (li) {
+      li.classList.add(mode === "now" ? "now" : "next");
+      const h = li.querySelector(".tl-h");
+      if (h) h.insertAdjacentHTML("beforeend", '<span class="badge">' + (mode === "now" ? "الحين" : mode === "sleep" ? "بكرة" : "الجاية") + "</span>");
+    }
+  }
+
+  /* ---------- progress: database ---------- */
+  const state = { cardio: [], lifts: [], body: [] };
+  const loaded = { cardio: false, lifts: false, body: false };
+  let db = null, canWrite = null;
+  const toast = msg => { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("show"), 1800); };
+  const byDate = (a, b) => String(b.date).localeCompare(String(a.date)) || (b.created || 0) - (a.created || 0);
+  const delBtn = (c, id) => canWrite === false ? "" : '<button type="button" class="del" data-c="' + c + '" data-id="' + esc(id) + '">حذف</button>';
+  const empty = msg => '<div class="empty">' + msg + "</div>";
+  const setsOf = r => Array.isArray(r.sets) ? r.sets : (r.reps ? String(r.reps).split(/[,،\s]+/).map(Number).filter(n => n > 0) : []);
+  const repsText = r => { const s = setsOf(r); return s.length ? ar(s.join("، ")) : ""; };
+
+  function errText(e) {
+    const c = e && e.code;
+    if (c === "invalid_argument") return "ما انحفظ: يمكن ما عندك صلاحية تعدّل السجل.";
+    if (c === "quota_exceeded") return "السجل امتلأ. احذف قياسات قديمة وجرّب.";
+    if (c === "resource_exhausted") return "ضغطات كثيرة ورا بعض. انتظر شوي وجرّب.";
+    return "ما انحفظ. تأكد من النت وجرّب مرة ثانية.";
+  }
+  const noWrite = e => { if (e && e.code === "invalid_argument" && canWrite !== true) { canWrite = false; applyWrite(); } };
+
+  /* cardio: treadmill speed + HR range per strong interval (new), watch numbers (old) */
+  const ZLO = 177, ZHI = 187, SLO = 150, SHI = 215;
+  const pct = h => Math.max(0, Math.min(100, (h - SLO) / (SHI - SLO) * 100));
+  const stat = (v, label, cls) => v == null || v === "" ? "" : '<div class="stat' + (cls ? " " + cls : "") + '"><b>' + (typeof v === "number" ? arN(v) : ar(esc(v))) + "</b><span>" + label + "</span></div>";
+  const isNew = r => Array.isArray(r.hi) && r.hi.length > 0;
+  const ivOf = r => r.hi.map((h, i) => { const s = (r.sp || [])[i], l = (r.lo || [])[i]; return { s: s > 0 ? s : null, lo: l > 0 ? l : h, hi: h }; });
+  const avgSp = iv => { const s = iv.map(x => x.s).filter(v => v != null); return s.length ? s.reduce((a, b) => a + b, 0) / s.length : null; };
+  const times = n => n === 1 ? "فترة وحدة" : n === 2 ? "فترتين" : ar(n) + " فترات";
+  const dropOf = r => r.dropFrom != null && r.dropTo != null ? r.dropFrom - r.dropTo : r.drop;
+  const dropLine = r => { const d = dropOf(r); return d == null ? "" : '<p class="drop">نبضك نزل ' + ar(d) + " نبضة بدقيقتين" + (r.dropFrom != null && r.dropTo != null ? ' <span style="white-space:nowrap">(' + ar(r.dropFrom) + " ← " + ar(r.dropTo) + ")</span>" : "") + "</p>"; };
+
+  function cardioNew(r, prev, latest) {
+    const iv = ivOf(r);
+    const zone = 'inset-inline-start:' + pct(ZLO).toFixed(1) + "%;width:" + (pct(ZHI) - pct(ZLO)).toFixed(1) + "%";
+    const bars = iv.map((x, i) => {
+      const cls = x.hi > ZHI ? " hi" : x.hi < ZLO ? " lo" : "";
+      return '<div class="ivl"><span class="k">ف' + ar(i + 1) + '</span><span class="s">' + (x.s != null ? arN(x.s) : "—") + "</span>" +
+        '<span class="trk"><i class="zone" style="' + zone + '"></i><i class="rng' + cls + '" style="inset-inline-start:' + pct(x.lo).toFixed(1) + "%;width:" + Math.max(0, pct(x.hi) - pct(x.lo)).toFixed(1) + '%"></i></span>' +
+        '<span class="hrv">' + (x.lo === x.hi ? ar(x.hi) : ar(x.lo) + "–" + ar(x.hi)) + "</span></div>";
+    }).join("");
+    let cmp = "", better = "";
+    if (prev) {
+      const pv = ivOf(prev), k = Math.min(iv.length, pv.length);
+      const a = avgSp(iv.slice(0, k)), b = avgSp(pv.slice(0, k)), ha = iv[k - 1].hi, hb = pv[k - 1].hi;
+      const bits = [];
+      if (a != null && b != null && Math.abs(a - b) >= 0.05) bits.push('السرعة <span class="' + (a > b ? "good" : "bad") + '">' + (a > b ? "+" : "−") + arN(Math.abs(a - b)) + "</span>");
+      if (ha !== hb) bits.push("نبض الفترة " + ar(k) + ' <span class="' + (ha < hb ? "good" : "bad") + '">' + (ha < hb ? "−" : "+") + ar(Math.abs(ha - hb)) + "</span>");
+      if (bits.length) cmp = '<p class="delta">مقارنة بجلسة ' + short(prev.date) + ": " + bits.join("، ") + "</p>";
+      if (a != null && b != null) {
+        const faster = a > b + 0.05, same = Math.abs(a - b) < 0.05;
+        if ((same && ha < hb) || (faster && ha <= hb)) better = '<p class="vline good">لياقتك تحسنت: ' + (faster ? "أسرع" : "نفس السرعة") + " و" + (ha < hb ? "نبضك أقل" : "نفس النبض") + ".</p>";
+      }
+    }
+    let tip = "";
+    if (latest) {
+      const over = iv.filter(x => x.hi > ZHI).length;
+      tip = over ? '<p class="vline bad">نبضك تعدّى ١٨٧ في ' + times(over) + ". المرة الجاية لما يتعدى ١٨٧ نزّل السرعة ٠٫٣ وكمّل الفترة.</p>"
+        : iv.every(x => x.hi < ZLO) ? '<p class="vline warn">كل الفترات تحت ١٧٧. المرة الجاية زد السرعة ٠٫٣.</p>'
+        : '<p class="vline good">كل الفترات بالمنطقة. ثبّت السرعة، ولما يصير نبض آخر فترة تحت ١٨٠ زدها ٠٫٣.</p>';
+    }
+    return '<article class="entry"><div class="entry-h"><b>' + fmtDate(r.date) + "</b><span>" + esc(r.kind || "٤×٤") + "</span>" + delBtn("cardio", r.id) + "</div>" +
+      '<div class="ivls"><div class="ivl ivl-h"><span></span><span>السرعة</span><span>النبض</span><span></span></div>' + bars + "</div>" +
+      '<div class="legend"><span><i style="background:var(--green-soft);box-shadow:inset 0 0 0 1.5px var(--green)"></i>منطقتك ١٧٧–١٨٧</span><span><i style="background:var(--red)"></i>فوقها</span><span><i style="background:var(--yellow)"></i>تحتها</span></div>' +
+      '<div class="stats">' + stat(avgSp(iv), "سرعة القوي") + stat(r.rest, "سرعة الراحة") + stat(Math.max(...iv.map(x => x.hi)), "أعلى نبض", "hr") + "</div>" +
+      dropLine(r) + cmp + better + tip + "</article>";
+  }
+
+  function cardioOld(r, prev) {
+    const drop = dropOf(r);
+    let delta = "";
+    if (prev) {
+      const bits = [];
+      const p1 = secs(r.pace), p0 = secs(prev.pace);
+      if (p1 != null && p0 != null && p1 !== p0) { const good = p1 < p0; bits.push('متوسط السرعة <span class="' + (good ? "good" : "bad") + '">' + (good ? "أسرع" : "أبطأ") + " " + ar(Math.abs(p1 - p0)) + " ث/كم</span>"); }
+      const d0 = dropOf(prev);
+      if (drop != null && d0 != null && drop !== d0) { const good = drop > d0; bits.push('نزول النبض <span class="' + (good ? "good" : "bad") + '">' + (good ? "+" : "−") + ar(Math.abs(drop - d0)) + "</span>"); }
+      if (bits.length) delta = '<p class="delta">مقارنة بالجلسة اللي قبل: ' + bits.join("، ") + "</p>";
+    }
+    return '<article class="entry"><div class="entry-h"><b>' + fmtDate(r.date) + "</b><span>" + esc(r.kind || "") + " · أرقام الساعة</span>" + delBtn("cardio", r.id) + "</div>" +
+      '<div class="stats">' + stat(r.km, "كم") + stat(r.time, "الوقت") + stat(r.pace, "متوسط السرعة") + stat(r.best, "أسرع سرعة") + stat(r.hrAvg, "متوسط النبض", "hr") + stat(r.hrMax, "أعلى نبض", "hr") + "</div>" +
+      dropLine(r) + delta + "</article>";
+  }
+
+  function cardioPH(last) {
+    const f = $("#f-cardio"); if (!f || !last) return;
+    const iv = ivOf(last);
+    if (last.rest != null) f.elements.rest.placeholder = arN(last.rest);
+    for (let k = 0; k < 4; k++) {
+      const x = iv[k];
+      f.elements["s" + k].placeholder = x && x.s != null ? arN(x.s) : "";
+      f.elements["l" + k].placeholder = x ? ar(x.lo) : "";
+      f.elements["h" + k].placeholder = x ? ar(x.hi) : "";
+    }
+  }
+
+  function renderCardio() {
+    const el = $("#list-cardio");
+    if (!loaded.cardio) return;
+    const rows = [...state.cardio].sort(byDate);
+    const latestNew = rows.find(isNew);
+    cardioPH(latestNew);
+    if (!rows.length) { el.innerHTML = empty("لسا ما فيه جلسات. سجّلها من «اليوم» فوق، أو ارسل لي الأرقام."); return; }
+    el.innerHTML = rows.map((r, i) => {
+      const older = rows.slice(i + 1);
+      return isNew(r) ? cardioNew(r, older.find(isNew), r === latestNew) : cardioOld(r, older.find(x => !isNew(x)));
+    }).join("");
+  }
+
+  function renderLifts() {
+    const el = $("#list-lifts");
+    if (!loaded.lifts) return;
+    if (!state.lifts.length) { el.innerHTML = empty("لسا ما سجّلنا أوزان. سجّلها من «اليوم» فوق وتطلع هنا."); return; }
+    const groups = new Map();
+    [...state.lifts].sort(byDate).forEach(r => { const k = r.exercise || "تمرين"; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r); });
+    el.innerHTML = [...groups.entries()].map(([name, rows]) => {
+      const best = Math.max(...rows.map(r => Number(r.weight) || 0));
+      return '<div class="group"><div class="group-h"><b>' + esc(name) + "</b><span>أعلى وزن " + arN(best) + " كغ</span></div>" +
+        rows.map(r => '<div class="row"><span class="d">' + fmtDate(r.date) + '</span><span class="w">' + (r.weight != null ? arN(r.weight) + " كغ" : "") + "</span><span>" + (repsText(r) ? "× " + repsText(r) : "") + "</span>" + delBtn("lifts", r.id) + "</div>").join("") + "</div>";
+    }).join("");
+  }
+
+  function spark(rows) {
+    const pts = rows.filter(r => typeof r.weight === "number").sort((a, b) => String(a.date).localeCompare(String(b.date)));
+    if (pts.length < 2) return "";
+    const W = 320, H = 90, P = 14;
+    const ws = pts.map(p => p.weight), lo = Math.min(...ws) - 0.3, hi = Math.max(...ws) + 0.3;
+    const t0 = parseISO(pts[0].date).getTime(), t1 = parseISO(pts[pts.length - 1].date).getTime();
+    const x = t => W - P - ((t - t0) / Math.max(1, t1 - t0)) * (W - 2 * P);   /* time runs right to left */
+    const y = w => H - P - ((w - lo) / (hi - lo)) * (H - 2 * P);
+    const xy = pts.map(p => [x(parseISO(p.date).getTime()), y(p.weight)]);
+    const line = xy.map((q, i) => (i ? "L" : "M") + q[0].toFixed(1) + " " + q[1].toFixed(1)).join(" ");
+    const area = line + " L" + xy[xy.length - 1][0].toFixed(1) + " " + (H - 2) + " L" + xy[0][0].toFixed(1) + " " + (H - 2) + " Z";
+    const last = xy[xy.length - 1];
+    return '<svg class="spark" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="منحنى الوزن">' +
+      '<line x1="0" x2="' + W + '" y1="' + (H - 2) + '" y2="' + (H - 2) + '" stroke="var(--line)" stroke-width="1"/>' +
+      '<path d="' + area + '" fill="var(--blue-soft)"/><path d="' + line + '" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>' +
+      '<circle cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="4.5" fill="var(--blue)" stroke="var(--surface)" stroke-width="2"/></svg>';
+  }
+
+  function renderBody() {
+    const el = $("#list-body");
+    if (!loaded.body) return;
+    const rows = [...state.body].sort(byDate);
+    if (!rows.length) { el.innerHTML = empty("لسا ما فيه قياسات. سجّل وزنك من «اليوم» فوق."); return; }
+    const withW = rows.filter(r => typeof r.weight === "number");
+    const latest = withW[0], first = withW[withW.length - 1];
+    let head = "";
+    if (latest) {
+      let ch = "أول قياس";
+      if (first && first !== latest) { const d = latest.weight - first.weight; ch = "من " + short(first.date) + ": " + (d > 0 ? "+" : d < 0 ? "−" : "") + arN(Math.abs(d)) + " كغ"; }
+      head = '<div class="body-now"><b>' + arN(latest.weight) + " كغ</b><span>" + ch + "</span></div>";
+    }
+    el.innerHTML = head + spark(rows) +
+      '<div class="tbl"><table><tr><th>التاريخ</th><th>الوزن</th><th>الخصر</th><th></th></tr>' +
+      rows.map(r => "<tr><td>" + fmtDate(r.date) + "</td><td>" + (r.weight != null ? arN(r.weight) + " كغ" : "—") + "</td><td>" + (r.waist != null ? arN(r.waist) + " سم" : "—") + '</td><td style="text-align:end">' + delBtn("body", r.id) + "</td></tr>").join("") +
+      "</table></div>";
+  }
+
+  /* ---------- progress: today's log ---------- */
+  const PICKS = [0, 1, 2, 3, 4, "cardio"];
+  const pickLabel = p => typeof p === "number" ? PROG[p].t : (p === "cardio" ? "٤×٤" : "راحة");
+  let pick = (() => {
+    const v = store.get("pick:" + TODAY);
+    if (v === "cardio" || v === "rest") return v;
+    if (v !== null && /^[0-4]$/.test(v)) return Number(v);
+    return SCHED[new Date().getDay()];
+  })();
+  const parseSR = sr => { const m = west(sr).match(/(\d+)\s*×\s*(\d+)\s*[–-]\s*(\d+)/); return m ? { sets: +m[1], lo: +m[2], hi: +m[3] } : { sets: 3, lo: 8, hi: 12 }; };
+  const docId = (d, i) => TODAY + "_" + d + "-" + i;
+  const draftKey = (d, i) => "draft:" + TODAY + ":" + d + "-" + i;
+
+  function renderPick() {
+    $("#daypick").innerHTML = PICKS.map(p => '<button type="button" data-p="' + p + '" aria-pressed="' + (p === pick) + '"' + (p === pick ? ' class="on"' : "") + ">" + pickLabel(p) + "</button>").join("");
+  }
+  $("#daypick").addEventListener("click", ev => {
+    const b = ev.target.closest("button"); if (!b) return;
+    const v = b.dataset.p; pick = /^\d$/.test(v) ? Number(v) : v;
+    store.set("pick:" + TODAY, String(pick));
+    renderPick(); buildLogger();
+  });
+
+  function homeCardioForm() {
+    const f = $("#f-cardio"), home = $("#cardio-add");
+    if (f.parentElement !== home) home.appendChild(f);
+    home.hidden = canWrite === false;
+  }
+
+  function buildLogger() {
+    const box = $("#logger");
+    homeCardioForm();
+    const now = new Date();
+    $("#lg-date").textContent = "اليوم · " + WD[now.getDay()] + " " + ar(now.getDate() + "/" + (now.getMonth() + 1));
+    if (pick === "cardio") {
+      $("#lg-title").textContent = "جري ٤×٤";
+      $("#lg-sub").textContent = "بعد الجلسة عبّي سرعة السير ونبض كل فترة.";
+      box.innerHTML = '<p class="note">السرعة من شاشة السير، والنبض من الساعة.</p>';
+      if (canWrite !== false) { const f = $("#f-cardio"); box.appendChild(f); $("#cardio-add").hidden = true; }
+      return;
+    }
+    if (pick === "rest") {
+      $("#lg-title").textContent = "راحة";
+      $("#lg-sub").textContent = "ما فيه تمرين اليوم. لو تمرنت، اختر الجلسة تحت.";
+      box.innerHTML = empty("راحة اليوم. لو تمرنت، اختر الجلسة فوق وتطلع تمارينها.");
+      return;
+    }
+    const P = PROG[pick];
+    $("#lg-title").textContent = P.t;
+    box.innerHTML = P.ex.map((x, i) => {
+      const r = parseSR(x.sr);
+      let sets = "";
+      for (let k = 0; k < r.sets; k++) sets += '<label>م' + ar(k + 1) + '<input id="lg-' + pick + "-" + i + "-s" + k + '" data-k="' + k + '" inputmode="numeric" autocomplete="off"></label>';
+      return '<article class="lg" data-i="' + i + '" style="--n:' + r.sets + '">' +
+        '<div class="lg-h"><span class="n">' + ar(i + 1) + "</span><b>" + esc(x.n) + '</b><span class="chip sets">' + esc(x.sr) + "</span></div>" +
+        '<p class="last"></p><p class="hint" hidden></p>' +
+        '<div class="setrow"><label class="wt">الوزن كغ<input id="lg-' + pick + "-" + i + '-w" data-k="w" inputmode="decimal" autocomplete="off"></label>' + sets + "</div>" +
+        '<div class="lg-a"><button type="button" class="save">احفظ</button><span class="saved" hidden>انحفظ ✓</span><span class="form-msg" role="status"></span></div></article>';
+    }).join("");
+    $$(".lg", box).forEach(card => {
+      const raw = store.get(draftKey(pick, +card.dataset.i)); if (!raw) return;
+      try { const d = JSON.parse(raw); $$("input", card).forEach(inp => { const v = d[inp.dataset.k]; if (v != null && v !== "") inp.value = v; }); card.dataset.dirty = "1"; } catch (e) {}
+    });
+    refreshLogger();
+  }
+
+  function refreshLogger() {
+    if (typeof pick !== "number") return;
+    const P = PROG[pick], box = $("#logger");
+    let done = 0;
+    $$(".lg", box).forEach(card => {
+      const i = +card.dataset.i, x = P.ex[i], r = parseSR(x.sr);
+      const mine = state.lifts.find(l => l.id === docId(pick, i));
+      const prev = state.lifts.filter(l => l.exercise === x.n && String(l.date) < TODAY).sort(byDate)[0];
+      if (mine) done++;
+      const ps = prev ? setsOf(prev) : [];
+      $(".last", card).textContent = prev
+        ? "آخر مرة (" + fmtDate(prev.date) + "): " + (prev.weight != null ? arN(prev.weight) + " كغ" : "") + (ps.length ? " × " + ar(ps.join("، ")) : "")
+        : (loaded.lifts ? "أول مرة تسجّله. اختر وزن توصل فيه " + ar(r.lo) + " عدات ويبقى لك عدتين." : "");
+      const hint = $(".hint", card);
+      if (prev && ps.length >= r.sets && ps.every(n => n >= r.hi)) {
+        hint.hidden = false;
+        hint.textContent = "آخر مرة وصلت " + ar(r.hi) + " بكل المجموعات: زد الوزن اليوم " + (pick === 1 || pick === 4 ? "٥ كغ" : "٢–٢٫٥ كغ") + " (أو أقل زيادة بالجهاز) وارجع لـ" + ar(r.lo) + " عدات.";
+      } else hint.hidden = true;
+      const w = $('input[data-k="w"]', card), reps = $$('input:not([data-k="w"])', card);
+      w.placeholder = prev && prev.weight != null ? arN(prev.weight) : "";
+      reps.forEach(inp => { const k = +inp.dataset.k; inp.placeholder = ps[k] ? ar(ps[k]) : ar(r.lo) + "–" + ar(r.hi); });
+      const clean = card.dataset.dirty !== "1";
+      if (mine && clean) {
+        if (!w.value && mine.weight != null) w.value = arN(mine.weight);
+        const ms = setsOf(mine);
+        reps.forEach(inp => { const k = +inp.dataset.k; if (!inp.value && ms[k] != null) inp.value = ar(ms[k]); });
+      }
+      card.classList.toggle("done", !!mine && clean);
+      $(".saved", card).hidden = !(mine && clean);
+      const btn = $(".save", card);
+      btn.textContent = mine ? "عدّل" : "احفظ";
+      btn.hidden = canWrite === false;
+    });
+    $("#lg-sub").textContent = (loaded.lifts ? "خلّصت " + ar(done) + " من " + ar(P.ex.length) + ". " : "") + "عبّي الوزن والعدات بعد كل تمرين واضغط احفظ.";
+  }
+
+  $("#logger").addEventListener("input", ev => {
+    const card = ev.target.closest(".lg"); if (!card) return;
+    card.dataset.dirty = "1"; card.classList.remove("done"); $(".saved", card).hidden = true;
+    const d = {}; $$("input", card).forEach(inp => d[inp.dataset.k] = inp.value);
+    store.set(draftKey(pick, +card.dataset.i), JSON.stringify(d));
+  });
+  $("#logger").addEventListener("click", async ev => {
+    const btn = ev.target.closest(".save"); if (!btn) return;
+    const card = btn.closest(".lg"), i = +card.dataset.i, x = PROG[pick].ex[i], msg = $(".form-msg", card);
+    msg.textContent = "";
+    const weight = num($('input[data-k="w"]', card).value);
+    const sets = $$('input:not([data-k="w"])', card).map(inp => num(inp.value)).filter(n => n != null && n > 0).map(n => Math.round(n));
+    if (weight == null) { msg.textContent = "اكتب الوزن بالأرقام."; return; }
+    if (!sets.length) { msg.textContent = "اكتب عدات مجموعة وحدة على الأقل."; return; }
+    if (!db) { msg.textContent = "السجل يشتغل لما تفتح الصفحة وأنت مسجّل دخول."; return; }
+    btn.disabled = true;
+    const d = pick;
+    try {
+      await db.collection("lifts").doc(docId(d, i)).set({ date: TODAY, day: PROG[d].t, exercise: x.n, weight, sets, reps: sets.join(", "), created: Date.now() });
+      store.del(draftKey(d, i));
+      delete card.dataset.dirty;
+      $$("input", card).forEach(inp => { if (inp.value) inp.value = ar(west(inp.value)).replace(".", "٫"); });
+      toast("انحفظ: " + x.n);
+      refreshLogger();
+    } catch (e) { msg.textContent = errText(e); noWrite(e); }
+    finally { btn.disabled = false; }
+  });
+
+  /* ---------- body ---------- */
+  const bodyFor = date => state.body.find(b => b.date === date);
+  async function saveBody(date, patch) {
+    const cur = bodyFor(date);
+    const data = { date, created: (cur && cur.created) || Date.now() };
+    const w = patch.weight !== undefined ? patch.weight : cur && cur.weight; if (w != null) data.weight = w;
+    const wa = patch.waist !== undefined ? patch.waist : cur && cur.waist; if (wa != null) data.waist = wa;
+    await db.collection("body").doc(cur ? cur.id : date).set(data);
+  }
+  function refreshWeight() {
+    const cur = bodyFor(TODAY);
+    $("#qw-note").textContent = cur && cur.weight != null
+      ? "انحفظ اليوم: " + arN(cur.weight) + " كغ. تقدر تعدّله."
+      : (new Date().getHours() < 12 ? "الصبح قبل الأكل، بعد الحمام." : "المفروض الصبح قبل الأكل. سجّله بكرة الصبح.");
+  }
+  $("#f-qw").addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const msg = $("#qw-msg"), b = $("button", ev.target); msg.textContent = "";
+    const w = num($("#qw-in").value);
+    if (w == null || w < 30 || w > 200) { msg.textContent = "اكتب وزنك بالكيلو، مثل ٧٠٫١"; return; }
+    if (!db) { msg.textContent = "السجل يشتغل لما تفتح الصفحة وأنت مسجّل دخول."; return; }
+    b.disabled = true;
+    try { await saveBody(TODAY, { weight: w }); $("#qw-in").value = ""; toast("انحفظ وزنك"); }
+    catch (e) { msg.textContent = errText(e); noWrite(e); }
+    finally { b.disabled = false; }
+  });
+  $("#f-body").addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const f = ev.target, g = n => f.elements[n].value, msg = $(".form-msg", f), b = $("button[type=submit]", f);
+    msg.textContent = "";
+    const weight = num(g("weight")), waist = num(g("waist"));
+    if (weight == null && waist == null) { msg.textContent = "اكتب الوزن أو الخصر."; return; }
+    if (!db) { msg.textContent = "السجل يشتغل لما تفتح الصفحة وأنت مسجّل دخول."; return; }
+    const p = {}; if (weight != null) p.weight = weight; if (waist != null) p.waist = waist;
+    b.disabled = true;
+    try { await saveBody(g("date") || TODAY, p); f.reset(); $("#fb-date").value = TODAY; f.closest("details").open = false; toast("انحفظ"); }
+    catch (e) { msg.textContent = errText(e); noWrite(e); }
+    finally { b.disabled = false; }
+  });
+
+  /* ---------- cardio ---------- */
+  $("#f-cardio").addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const f = ev.target, g = n => f.elements[n].value, msg = $(".form-msg", f), b = $("button[type=submit]", f);
+    msg.textContent = "";
+    const sp = [], lo = [], hi = [];
+    let lastS = 0;
+    for (let k = 0; k < 4; k++) {
+      const s = num(g("s" + k)), l = num(g("l" + k)), h = num(g("h" + k));
+      if (s != null && s > 0) lastS = s;
+      if (l == null && h == null) continue;
+      const a = l ?? h, z = h ?? l;
+      sp.push(lastS); lo.push(Math.round(Math.min(a, z))); hi.push(Math.round(Math.max(a, z)));
+    }
+    if (!hi.length) { msg.textContent = "اكتب نبض فترة وحدة على الأقل."; return; }
+    if (hi.some(v => v > 240) || lo.some(v => v < 60)) { msg.textContent = "تأكد من أرقام النبض."; return; }
+    const d = { date: g("date") || TODAY, kind: "٤×٤ على السير", sp, lo, hi };
+    const rest = num(g("rest")), dropFrom = num(g("dropFrom")), dropTo = num(g("dropTo"));
+    if (rest != null) d.rest = rest;
+    if (dropFrom != null) d.dropFrom = dropFrom;
+    if (dropTo != null) d.dropTo = dropTo;
+    if (!db) { msg.textContent = "السجل يشتغل لما تفتح الصفحة وأنت مسجّل دخول."; return; }
+    b.disabled = true;
+    try {
+      await db.collection("cardio").add({ ...d, created: Date.now() });
+      f.reset(); $("#fc-date").value = TODAY;
+      const det = f.closest("details"); if (det) det.open = false;
+      toast("انحفظت الجلسة");
+    } catch (e) { msg.textContent = errText(e); noWrite(e); }
+    finally { b.disabled = false; }
+  });
+
+  document.addEventListener("click", async ev => {
+    const b = ev.target.closest(".del"); if (!b || !db) return;
+    if (!b.classList.contains("arm")) {
+      b.classList.add("arm"); b.textContent = "أكيد؟";
+      setTimeout(() => { if (b.isConnected) { b.classList.remove("arm"); b.textContent = "حذف"; } }, 3000);
+      return;
+    }
+    b.disabled = true;
+    try { await db.collection(b.dataset.c).doc(b.dataset.id).delete(); toast("انحذف"); }
+    catch (e) { b.disabled = false; toast(errText(e)); }
+  });
+
+  function applyWrite() {
+    const ro = canWrite === false;
+    $$("[data-write]").forEach(d => d.hidden = ro);
+    $("#f-qw").hidden = ro;
+    if (ro) $("#db-status").textContent = "السجل للقراءة بس. صاحب الخطة هو اللي يسجّل فيه.";
+    homeCardioForm();
+    refreshLogger();
+  }
+  const RENDER = {
+    cardio: renderCardio,
+    lifts: () => { renderLifts(); refreshLogger(); },
+    body: () => { renderBody(); refreshWeight(); },
+  };
+
+  /* ---------- start ---------- */
+  setupToday();
+  $$("form.f input[type=date]").forEach(i => i.value = TODAY);
+  renderPick(); buildLogger(); refreshWeight();
+  show(location.hash.slice(1), false);
+  mealNow();
+  setInterval(() => { if (!$("#v-food").hidden) mealNow(); }, 60000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) { setupToday(); mealNow(); } });
+
+  /* ---------- backup ---------- */
+  $("#bk-export").addEventListener("click", async () => {
+    const f = window.gymBackup.file(), msg = $("#bk-msg"); msg.textContent = "";
+    try {
+      if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: "نسخة سجل الجيم" }); return; }
+    } catch (e) { if (e && e.name === "AbortError") return; }
+    const a = document.createElement("a"); a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  });
+  $("#bk-import").addEventListener("change", async ev => {
+    const file = ev.target.files && ev.target.files[0], msg = $("#bk-msg"); msg.textContent = ""; if (!file) return;
+    try { window.gymBackup.restore(JSON.parse(await file.text())); toast("رجع السجل"); }
+    catch (e) { msg.textContent = "الملف هذا مو نسخة من سجل الجيم."; }
+    ev.target.value = "";
+  });
+
+  (async () => {
+    const off = () => {
+      $("#db-status").textContent = "السجل يشتغل لما تفتح الصفحة من Claude وأنت مسجّل دخول.";
+      ["cardio", "lifts", "body"].forEach(c => { $("#list-" + c).innerHTML = empty("السجل مو متاح بهالفتحة."); });
+    };
+    if (!window.claude || !window.claude.use) { off(); return; }
+    try { db = await window.claude.use("db"); } catch (e) { db = null; }
+    if (!db) { off(); return; }
+    try { const user = await window.claude.use("user"); if (user) canWrite = await user.can("data.write"); } catch (e) { canWrite = null; }
+    applyWrite();
+    ["cardio", "lifts", "body"].forEach(c => {
+      db.collection(c).onSnapshot(snap => {
+        state[c] = snap.docs.map(d => ({ id: d.id, ...d.data() })); loaded[c] = true; RENDER[c]();
+      }, () => { $("#list-" + c).innerHTML = empty("ما قدرت أجيب السجل. حدّث الصفحة."); });
+    });
+  })();
+})();
+
+</script>
+
+<script>
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>

@@ -1,2 +1,5 @@
 # Gym
-Personal offline gym app (PWA): weekly workout plan with images and form cues, today's session by day, current meal by time with macros, and a log for lifts, treadmill cardio (speed + heart rate), body weight and waist with progress comparisons. All data stays on the phone.
+
+تطبيق جيم شخصي يشتغل بدون نت ويتثبت على الشاشة الرئيسية: جدول التمارين بالصور وطريقة الأداء، وتمرين اليوم حسب اليوم، والوجبة الحالية حسب الساعة، وتسجيل الأوزان والكارديو والوزن والخصر. كل البيانات تنحفظ في الجوال فقط.
+
+صور التمارين من Free Exercise DB (ملكية عامة).
